@@ -1,73 +1,60 @@
 
 @{
-    ViewBag.Title = "Update_Product";
+    ViewBag.Title = "Update product";
     Layout = "~/Views/Shared/_LayoutPage.cshtml";
 }
 
-
 @model DOAN_CLOUND.Models.PRODUCT
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>CreateDept</title>
-    <!--Bootstrap 4-->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
     <script src="https://cdn.rawgit.com/PascaleBeier/bootstrap-validate/v2.2.0/dist/bootstrap-validate.js"></script>
-</head>
-<body>
-    @using (Html.BeginForm("Update_Product", "Product", FormMethod.Post))
+    @using (Html.BeginForm("Update_Product", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
     {
         @Html.ValidationSummary(true)
-        <h3 class="mt-3" style="color: blue; font-weight: bold">UPDATE PRODUCT</h3>
+        <h3 class="mt-3" style="color: blue; font-weight: bold">@L["UPDATE PRODUCT"]</h3>
 
         <div class="editor-label">
-            <p>Update product</p>
+            <p>@L["Update product"]</p>
         </div>
 
-        @*<div class="editor-field">
-                @Html.EditorFor(model => model.MAHOADON)
-                @Html.ValidationMessageFor(model => model.MAHOADON)
-            </div>*@
-
         <div class="editor-field">
+            <label class="d-block mb-0 mt-2">@L["TENHANG"]</label>
             @Html.EditorFor(model => model.TENHANG)
             @Html.ValidationMessageFor(model => model.TENHANG)
         </div>
 
         <div class="editor-field">
+            <label class="d-block mb-0 mt-2">@L["DVT"]</label>
             @Html.EditorFor(model => model.DVT)
             @Html.ValidationMessageFor(model => model.DVT)
         </div>
 
         <div class="editor-field">
+            <label class="d-block mb-0 mt-2">@L["CATE_ID"]</label>
             @Html.EditorFor(model => model.CATE_ID)
             @Html.ValidationMessageFor(model => model.CATE_ID)
         </div>
 
         <div class="editor-field">
-            @*@Html.EditorFor(model => model.HINHANH)*@
-            <input type="file" name="HINHANH" id="HINHANH" class="form-control" />
+                        <label class="d-block mb-0 mt-2">@L["HINHANH"]</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
             @Html.ValidationMessageFor(model => model.HINHANH)
         </div>
 
         <div class="editor-field">
+            <label class="d-block mb-0 mt-2">@L["GIA"]</label>
             @Html.EditorFor(model => model.GIA)
             @Html.ValidationMessageFor(model => model.GIA)
         </div>
 
         <p class="form-group" style="margin-top: 20px">
-            <input type="submit" class="btn btn-primary" value="Update" />
+            <input type="submit" class="btn btn-primary" value="@L["Update"]" />
         </p>
 
         <div>
-            @Html.ActionLink("Back to List", "Index_Products", "Home")
+            @Html.ActionLink(L["Back to List"], "Index_Products", "Home")
         </div>
     }
-</body>
-</html>

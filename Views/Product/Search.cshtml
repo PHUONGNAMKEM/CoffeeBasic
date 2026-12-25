@@ -5,27 +5,26 @@
     Layout = "~/Views/Shared/_LayoutPage.cshtml";
 }
 
-<h2>Search</h2>
 
 <p>
-    @Html.ActionLink("Create New", "Create_Product", "Product")
+    @Html.ActionLink(L["Create New"], "Create_Product", "Product")
 </p>
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.TENHANG)
+            @L["TENHANG"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.DVT)
+            @L["DVT"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.CATE_ID)
+            @L["CATE_ID"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.HINHANH)
+            @L["HINHANH"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.GIA)
+            @L["GIA"]
         </th>
         <th></th>
     </tr>
@@ -33,10 +32,10 @@
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.TENHANG)
+            @L[item.TENHANG]
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.DVT)
+            @L[item.DVT]
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.CATE_ID)
@@ -51,11 +50,11 @@
             </div>
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.GIA)
+            @L.Money(item.GIA ?? 0)
         </td>
         <td>
-            @Html.ActionLink("Update", "Update_Product", "Product", new { id = item.ID }, null) |
-            @Html.ActionLink("Delete", "Delete_Product", "Product", new { id = item.ID }, null)
+            @Html.ActionLink(L["Update"], "Update_Product", "Product", new { id = item.ID }, null) |
+            @Html.ActionLink(L["Delete"], "Delete_Product", "Product", new { id = item.ID }, null)
         </td>
     </tr>
 }

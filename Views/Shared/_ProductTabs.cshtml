@@ -1,0 +1,59 @@
+@model IEnumerable<PRODUCT>
+@{
+    var here = (Context.Request.Path + Context.Request.QueryString).ToString();
+    // Mỗi tab gồm một hoặc nhiều danh mục trong bảng CATEGORIES
+    var tabs = new (string Name, int[] Categories)[]
+    {
+        ("Main Dish", new[] { 7, 8 }), ("Drinks", new[] { 10 }), ("Desserts", new[] { 9 }), ("Coffee", new[] { 11 })
+    };
+}
+<section class="ftco-menu mb-5 pb-5">
+    <div class="container" id="menu-scroll">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">@L["Discover"]</span>
+                <h2 class="mb-4">@L["Our Products"]</h2>
+                <p>@L["Cà phê nguyên chất, cảm xúc nguyên bản"]</p>
+            </div>
+        </div>
+        <div class="row d-md-flex">
+            <div class="col-lg-12 ftco-animate p-md-5">
+                <div class="row">
+                    <div class="col-md-12 nav-link-wrap mb-5">
+                        <div class="nav ftco-animate nav-pills justify-content-center" id="v-pills-tab" role="tablist">
+                            @for (int i = 0; i < tabs.Length; i++)
+                            {
+                                <a class="nav-link @(i == 0 ? "active" : "")" id="v-pills-@(i + 1)-tab" data-toggle="pill" href="#v-pills-@(i + 1)" role="tab" aria-controls="v-pills-@(i + 1)" aria-selected="@(i == 0 ? "true" : "false")">@L[tabs[i].Name]</a>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-12 d-flex align-items-center">
+                        <div class="tab-content ftco-animate col-md-12" id="v-pills-tabContent">
+                            @for (int i = 0; i < tabs.Length; i++)
+                            {
+                                <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="v-pills-@(i + 1)" role="tabpanel" aria-labelledby="v-pills-@(i + 1)-tab">
+                                    <div class="row">
+                                        @foreach (var item in Model.Where(m => tabs[i].Categories.Contains(m.CATE_ID ?? 0)).OrderBy(m => m.CATE_ID))
+                                        {
+                                            <div class="col-md-4 text-center">
+                                                <div class="menu-wrap">
+                                                    <a class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
+                                                    <div class="text">
+                                                        <h3><a>@L[item.TENHANG]</a></h3>
+                                                        <p>@L[item.DVT]</p>
+                                                        <p class="price"><span>@L.Money(item.GIA)</span></p>
+                                                        <p><a href="@Url.Action("ThemGioHang", "Home", new { id = item.ID, strUrl = here })" class="btn btn-primary btn-outline-primary">@L["Add to Cart"]</a></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

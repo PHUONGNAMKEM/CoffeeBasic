@@ -5,8 +5,29 @@ using Microsoft.AspNetCore.Mvc;
 namespace DOAN_CLOUND.Controllers
 {
     [AdminOnly]
-    public class Order_DetailController(WebCafeDataContext db) : Controller
+    public class Order_DetailController(WebCafeDataContext db, Lang lang) : Controller
     {
+        // Thêm Order Detail
+        [HttpGet]
+        public ActionResult Create_Order_Detail(int? mahoadon) => View(new ORDER_DETAIL { MAHOADON = mahoadon ?? 0 });
+
+        [HttpPost]
+        public ActionResult Create_Order_Detail(ORDER_DETAIL detail)
+        {
+            var product = db.PRODUCTs.Find(detail.MASP);
+            if (product == null) ModelState.AddModelError("MASP", lang["Không có món này."]);
+            if (!db.ORDERs.Any(o => o.MAHOADON == detail.MAHOADON)) ModelState.AddModelError("MAHOADON", lang["Không có đơn hàng này."]);
+            else if (db.ORDER_DETAILs.Any(x => x.MAHOADON == detail.MAHOADON && x.MASP == detail.MASP))
+                ModelState.AddModelError("MASP", lang["Món này đã có trong đơn hàng."]);
+            if (detail.SOLUONG is null or < 1) ModelState.AddModelError("SOLUONG", lang["Số lượng phải từ 1 trở lên."]);
+            if (!ModelState.IsValid) return View(detail);
+
+            detail.GIA ??= (decimal)(product.GIA ?? 0);
+            db.ORDER_DETAILs.Add(detail);
+            db.SaveChanges();
+            return RedirectToAction("Index_Order_Details", "Home");
+        }
+
         // Xóa Order Detail
         [HttpGet]
         public ActionResult Delete_Order_Detail(int mahoadon, int masp)

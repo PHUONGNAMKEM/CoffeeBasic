@@ -1,46 +1,21 @@
 
 @{
-    ViewBag.Title = "about";
+    ViewBag.Title = "About";
     Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
 }
 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>About</title>
-
-</head>
-<body>
-
-
-    <section class="home-slider owl-carousel">
-
-        <div class="slider-item" style="background-image: url(/images/bg_3.jpg);" data-stellar-background-ratio="0.5">
-            <div class="overlay"></div>
-            <div class="container">
-                <div class="row slider-text justify-content-center align-items-center">
-
-                    <div class="col-md-7 col-sm-12 text-center ftco-animate">
-                        <h1 class="mb-3 mt-5 bread">About Us</h1>
-                        <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> <span>About</span></p>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
+@await Html.PartialAsync("_PageBanner", ("About Us", "About"))
 
     <section class="ftco-about d-md-flex">
         <div class="one-half img" style="background-image: url(/images/about.jpg);"></div>
         <div class="one-half ftco-animate">
             <div class="overlap">
                 <div class="heading-section ftco-animate ">
-                    <span class="subheading">Discover</span>
-                    <h2 class="mb-4">Our Story</h2>
+                    <span class="subheading">@L["Discover"]</span>
+                    <h2 class="mb-4">@L["Our Story"]</h2>
                 </div>
                 <div>
-                    <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country. But nothing the copy said could convince her and so it didn’t take long until a few insidious Copy Writers ambushed her, made her drunk with Longe and Parole and dragged her into their agency, where they abused her for their.</p>
+                    <p>@L["Tại quán cafe của chúng tôi, mỗi tách cafe không chỉ đơn thuần là thức uống mà còn là trải nghiệm tinh tế, đưa bạn vào một hành trình cảm xúc. Đến với chúng tôi, bạn sẽ được đắm mình trong hương vị đậm đà và sự nồng ấm từ những hạt cafe chất lượng."]</p>
                 </div>
             </div>
         </div>
@@ -51,9 +26,9 @@
         <div class="container">
             <div class="row justify-content-center mb-5">
                 <div class="col-md-7 heading-section text-center ftco-animate">
-                    <span class="subheading">Testimony</span>
-                    <h2 class="mb-4">Customers Says</h2>
-                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+                    <span class="subheading">@L["Testimony"]</span>
+                    <h2 class="mb-4">@L["Customers Says"]</h2>
+                    <p>@L["Cà phê nguyên chất, cảm xúc nguyên bản"]</p>
                 </div>
             </div>
         </div>
@@ -62,65 +37,65 @@
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small.&rdquo;</p>
+                            <p>@L["Quán cafe này thật tuyệt vời! Tôi đã thử rất nhiều loại cafe ở đây và mỗi lần đều cảm thấy hài lòng. Không gian quán ấm cúng, nhân viên thân thiện và cafe thì thật ngon. Đặc biệt, tôi rất thích cách bài trí hiện đại nhưng không kém phần sang trọng của quán. Đây chắc chắn sẽ là địa điểm lý tưởng cho những buổi hẹn hò hoặc làm việc."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
-                                <img src="/images/person_1.jpg" alt="">
+                                <img src="/images/person_4.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony overlay">
                         <blockquote>
-                            <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.&rdquo;</p>
+                            <p>@L["Mỗi buổi sáng, tôi thường đến quán cafe này để thưởng thức ly cafe và bắt đầu ngày mới. Hương vị cafe rất đậm đà và nguyên chất, khiến tôi cảm thấy đầy năng lượng. Nhân viên phục vụ tận tình và chuyên nghiệp. Thật tuyệt khi có một không gian yên tĩnh và thoải mái để thư giãn và làm việc."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_2.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small  line of blind text by the name. &rdquo;</p>
+                            <p>@L["Tôi rất thích tới đây vào những buổi chiều, ngồi bên cửa sổ và ngắm nhìn phố phường. Cafe thơm ngon, bánh ngọt kèm theo cũng rất hấp dẫn. Không gian quán rất ấm áp và dễ chịu, nhân viên thì luôn niềm nở và chu đáo. Đây là nơi lý tưởng để thư giãn sau một ngày làm việc mệt mỏi."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_3.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony overlay">
                         <blockquote>
-                            <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however.&rdquo;</p>
+                            <p>@L["Đây là quán cafe tôi yêu thích nhất! Hương vị cafe ở đây thật đặc biệt, không giống bất cứ đâu tôi từng thử. Nhân viên rất thân thiện và luôn làm cho tôi cảm thấy thoải mái. Không gian quán thoáng đãng, có nhiều cây xanh tạo cảm giác rất thư giãn. Một điểm đến tuyệt vời cho bất kỳ ai yêu thích cafe."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_2.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small  line of blind text by the name. &rdquo;</p>
+                            <p>@L["Quán cafe này không chỉ thu hút bởi hương vị tuyệt vời của những ly cafe mà còn bởi không gian thiết kế tinh tế và ấm cúng. Tôi thường đến đây để làm việc và gặp gỡ bạn bè. Nhân viên rất nhiệt tình và thân thiện, luôn đảm bảo rằng tôi có trải nghiệm tốt nhất."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_3.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
@@ -133,32 +108,32 @@
             <div class="row align-items-center">
                 <div class="col-md-6 pr-md-5">
                     <div class="heading-section text-md-right ftco-animate">
-                        <span class="subheading">Discover</span>
-                        <h2 class="mb-4">Our Menu</h2>
-                        <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
-                        <p><a href="#" class="btn btn-primary btn-outline-primary px-4 py-3">View Full Menu</a></p>
+                        <span class="subheading">@L["Discover"]</span>
+                        <h2 class="mb-4">@L["Our Menu"]</h2>
+                        <p class="mb-4">@L["Với không gian ấm cúng và đầy phong cách, quán cafe của chúng tôi là điểm hẹn lý tưởng cho những người yêu thích cafe. Mỗi ly cafe tại đây được pha chế từ những hạt cafe được chọn lọc kỹ càng, đảm bảo mang lại hương vị tuyệt hảo và sự hài lòng cho mỗi khách hàng."]</p>
+                        <p><a href="/Home/menu" class="btn btn-primary btn-outline-primary px-4 py-3">@L["View Full Menu"]</a></p>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="menu-entry">
-                                <a href="#" class="img" style="background-image: url(/images/menu-1.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/capuchinodam.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry mt-lg-4">
-                                <a href="#" class="img" style="background-image: url(/images/menu-2.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/capuchinosua.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry">
-                                <a href="#" class="img" style="background-image: url(/images/menu-3.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/cafesuatuoi.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry mt-lg-4">
-                                <a href="#" class="img" style="background-image: url(/images/menu-4.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/cafekemchay.jpg);"></a>
                             </div>
                         </div>
                     </div>
@@ -178,7 +153,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="100">0</strong>
-                                    <span>Coffee Branches</span>
+                                    <span>@L["Coffee Branches"]</span>
                                 </div>
                             </div>
                         </div>
@@ -187,7 +162,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="85">0</strong>
-                                    <span>Number of Awards</span>
+                                    <span>@L["Number of Awards"]</span>
                                 </div>
                             </div>
                         </div>
@@ -196,7 +171,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="10567">0</strong>
-                                    <span>Happy Customer</span>
+                                    <span>@L["Happy Customer"]</span>
                                 </div>
                             </div>
                         </div>
@@ -205,7 +180,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="900">0</strong>
-                                    <span>Staff</span>
+                                    <span>@L["Staff"]</span>
                                 </div>
                             </div>
                         </div>
@@ -215,6 +190,3 @@
         </div>
     </section>
 
-
-</body>
-</html>

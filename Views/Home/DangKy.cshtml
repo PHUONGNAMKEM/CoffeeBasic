@@ -3,14 +3,7 @@
     Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
 }
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng Ký Thành Viên</title>
-    <!-- Bootstrap CSS -->
-    <style>
+        <style>
         /* Cấu hình chung cho form input */
         .form-input {
             border: 1px solid black; /* Đường viền mặc định */
@@ -108,13 +101,10 @@
                 width: 600px;
             }
 
-
     </style>
-</head>
-<body>
 
     <div class="container-fluid mt-5">
-        <h2 class="text-center mb-4">ĐĂNG KÝ THÀNH VIÊN</h2>
+        <h2 class="text-center mb-4">@L["ĐĂNG KÝ THÀNH VIÊN"]</h2>
         <div class="row justify-content-center">
             <div class="col-md-8 p-3" style=" display:flex; justify-content:center;">
                 <table>
@@ -122,27 +112,27 @@
                     {
                         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                         <tr>
-                            <td class="text-end fw-bold">Họ Tên KH:</td>
+                            <td class="text-end fw-bold">@L["Họ Tên KH:"]</td>
                             <td>@Html.TextBox("HotenKH", "", new { @class = "form-input" }) @ViewData["Loi1"]</td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Tên Đăng nhập:</td>
+                            <td class="text-end fw-bold">@L["Tên Đăng nhập:"]</td>
                             <td>@Html.TextBox("TenDN", "", new { @class = "form-input" }) @ViewData["Loi2"]</td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Mật Khẩu:</td>
+                            <td class="text-end fw-bold">@L["Mật Khẩu:"]</td>
                             <td>@Html.Password("Matkhau", "", new { @class = "form-input" }) @ViewData["Loi3"]</td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Nhập lại Mật khẩu:</td>
+                            <td class="text-end fw-bold">@L["Nhập lại Mật khẩu:"]</td>
                             <td>@Html.Password("ReMatkhau", "", new { @class = "form-input" }) @ViewData["Loi4"]</td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Điện thoại:</td>
+                            <td class="text-end fw-bold">@L["Điện thoại:"]</td>
                             <td>@Html.TextBox("Dienthoai", "", new { @class = "form-input" }) @ViewData["Loi5"]</td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Ngày sinh:</td>
+                            <td class="text-end fw-bold">@L["Ngày sinh:"]</td>
                             <td><input type="date" name="NgaySinh" class="form-input" /></td>
                         </tr>
                         <tr>
@@ -150,12 +140,12 @@
                             <td><input type="text" name="Email" class="form-input" /></td>
                         </tr>
                         <tr>
-                            <td class="text-end fw-bold">Địa Chỉ:</td>
+                            <td class="text-end fw-bold">@L["Địa Chỉ:"]</td>
                             <td><input type="text" name="Diachi" class="form-input" /></td>
                         </tr>
                         <tr>
                             <td class="text-center" colspan="2">
-                                <button type="submit" class="btn btn-primary btn-sm">ĐĂNG KÝ</button>
+                                <button type="submit" class="btn btn-primary btn-sm">@L["ĐĂNG KÝ"]</button>
                             </td>
                         </tr>
                     }
@@ -163,5 +153,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

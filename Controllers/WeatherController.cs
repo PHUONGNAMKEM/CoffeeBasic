@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 
 namespace DOAN_CLOUND.Controllers
 {
-    public class WeatherController(IHttpClientFactory http) : Controller
+    public class WeatherController(IHttpClientFactory http, Lang lang) : Controller
     {
         public async Task<ActionResult> GetWeather(double latitude, double longitude)
         {
@@ -27,12 +27,12 @@ namespace DOAN_CLOUND.Controllers
                 }
                 else
                 {
-                    return Content("Không thể lấy dữ liệu thời tiết.");
+                    return Content(lang["Không thể lấy dữ liệu thời tiết. Vui lòng thử lại sau."]);
                 }
             }
             catch (Exception)
             {
-                return Content("Không thể lấy dữ liệu thời tiết. Vui lòng thử lại sau.");
+                return Content(lang["Không thể lấy dữ liệu thời tiết. Vui lòng thử lại sau."]);
             }
         }
     }

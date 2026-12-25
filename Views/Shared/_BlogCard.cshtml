@@ -1,0 +1,15 @@
+@model BlogPost
+@{ var text = Model.In(L); }
+<div class="col-md-4 d-flex ftco-animate">
+    <div class="blog-entry align-self-stretch">
+        <a href="/Home/blog_single/@Model.Id" class="block-20" style="background-image: url('@Model.Image');"></a>
+        <div class="text py-4 d-block">
+            <div class="meta">
+                <div>@L.Date(Model.Date)</div>
+                <div>Coffee Blend</div>
+            </div>
+            <h3 class="heading mt-2"><a href="/Home/blog_single/@Model.Id">@text.Title</a></h3>
+            <p>@text.Summary</p>
+        </div>
+    </div>
+</div>

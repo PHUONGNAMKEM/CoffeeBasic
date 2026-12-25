@@ -1,7 +1,7 @@
 @model IEnumerable<DOAN_CLOUND.Models.USER>
 
 @{
-    ViewBag.Title = "Index_User";
+    ViewBag.Title = "Users";
     Layout = "~/Views/Shared/_LayoutPage.cshtml";
 }
 
@@ -11,49 +11,48 @@
     }
 </style>
 
-<h2>Index_User</h2>
 
 <p>
-    @Html.ActionLink("Create New", "Create_User", "User")
+    @Html.ActionLink(L["Create New"], "Create_User", "User")
 </p>
 
 <div class="table-wrapper">
     <table class="table">
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.HOTEN)
+                @L["HOTEN"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CHUCVU)
+                @L["CHUCVU"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MANV_QUANLY)
+                @L["MANV_QUANLY"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.NGAYSINH)
+                @L["NGAYSINH"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.GIOITINH)
+                @L["GIOITINH"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CMND)
+                @L["CMND"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.EMAIL)
+                @L["EMAIL"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ROLE)
+                @L["ROLE"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.DIACHI)
+                @L["DIACHI"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.SODT)
+                @L["SODT"]
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.USERNAME)
+                @L["USERNAME"]
             </th>
-            <th>TINHNANG</th>
+            <th>@L["FEATURE"]</th>
         </tr>
 
         @foreach (var item in Model)
@@ -69,7 +68,7 @@
                     @Html.DisplayFor(modelItem => item.MANV_QUANLY)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.NGAYSINH)
+                    @L.Date(item.NGAYSINH)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.GIOITINH)
@@ -93,8 +92,8 @@
                     @Html.DisplayFor(modelItem => item.USERNAME)
                 </td>
                 <td>
-                    @Html.ActionLink("Update", "Update_User", "User", new { id = item.ID }, null) |
-                    @Html.ActionLink("Delete", "Delete_User", "User", new { id = item.ID }, null)
+                    @Html.ActionLink(L["Update"], "Update_User", "User", new { id = item.ID }, null) |
+                    @Html.ActionLink(L["Delete"], "Delete_User", "User", new { id = item.ID }, null)
                 </td>
             </tr>
         }

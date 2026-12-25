@@ -1,36 +1,27 @@
 
 @{
-    ViewBag.Title = "Create_User";
+    ViewBag.Title = "Add user";
     Layout = "~/Views/Shared/_LayoutPage.cshtml";
 }
 
 @model DOAN_CLOUND.Models.USER
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>CreateDept</title>
-    <!--Bootstrap 4-->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
     <script src="https://cdn.rawgit.com/PascaleBeier/bootstrap-validate/v2.2.0/dist/bootstrap-validate.js"></script>
-</head>
-<body>
     @using (Html.BeginForm("Create_User", "User", FormMethod.Post))
     {
         @Html.ValidationSummary(true)
-        <h3 class="mt-3" style="color: blue; font-weight: bold">ADD NEW USER</h3>
+        <h3 class="mt-3" style="color: blue; font-weight: bold">@L["ADD NEW USER"]</h3>
 
         <div class="editor-label">
-            <h3>Add user infomation</h3>
+            <h3>@L["Add user infomation"]</h3>
         </div>
 
         <div class="editor-label">
-            <p>Enter your fullname</p>
+            <p>@L["Enter your fullname"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.HOTEN)
@@ -38,7 +29,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your chucvu</p>
+            <p>@L["Enter your chucvu"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.CHUCVU)
@@ -46,7 +37,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your ma nhan vien quan ly</p>
+            <p>@L["Enter your ma nhan vien quan ly"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.MANV_QUANLY)
@@ -54,15 +45,15 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your birthday</p>
+            <p>@L["Enter your birthday"]</p>
         </div>
         <div class="editor-field">
-            @Html.TextBoxFor(model => model.NGAYSINH, new { @type = "date", @class = "form-control" })
+            @Html.TextBoxFor(model => model.NGAYSINH, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
             @Html.ValidationMessageFor(model => model.NGAYSINH)
         </div>
 
         <div class="editor-label">
-            <p>Enter your gender</p>
+            <p>@L["Enter your gender"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.GIOITINH)
@@ -70,7 +61,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your Citizen Identification</p>
+            <p>@L["Enter your Citizen Identification"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.CMND)
@@ -78,7 +69,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your email</p>
+            <p>@L["Enter your email"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.EMAIL)
@@ -86,7 +77,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your role</p>
+            <p>@L["Enter your role"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.ROLE)
@@ -94,7 +85,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your address</p>
+            <p>@L["Enter your address"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.DIACHI)
@@ -102,7 +93,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your phone number</p>
+            <p>@L["Enter your phone number"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.SODT)
@@ -110,7 +101,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your username</p>
+            <p>@L["Enter your username"]</p>
         </div>
         <div class="editor-field">
             @Html.EditorFor(model => model.USERNAME)
@@ -118,7 +109,7 @@
         </div>
 
         <div class="editor-label">
-            <p>Enter your password</p>
+            <p>@L["Enter your password"]</p>
         </div>
         <div class="editor-field">
             <input type="password" name="PASSWORD" class="text-box single-line" autocomplete="new-password" />
@@ -126,12 +117,10 @@
         </div>
 
         <p class="form-group" style="margin-top: 20px">
-            <input type="submit" class="btn btn-primary" value="Create" />
+            <input type="submit" class="btn btn-primary" value="@L["Create"]" />
         </p>
 
         <div>
-            @Html.ActionLink("Back to List", "Index_User", "Home")
+            @Html.ActionLink(L["Back to List"], "Index_User", "Home")
         </div>
     }
-</body>
-</html>

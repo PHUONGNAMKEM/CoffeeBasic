@@ -1,20 +1,10 @@
 
 @{
-    ViewBag.Title = "index";
+    ViewBag.Title = "Coffee Shop";
     Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
 }
 
 @model IEnumerable<DOAN_CLOUND.Models.PRODUCT>
-
-<!DOCTYPE html>
-<html>
-<head>
-
-    <title>Coffee Shop</title>
-
-</head>
-<body>
-
 
     <section class="home-slider owl-carousel">
         <div class="slider-item" style="background-image: url(/images/bg_1.jpg);">
@@ -23,10 +13,10 @@
                 <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
 
                     <div class="col-md-8 col-sm-12 text-center ftco-animate">
-                        <span class="subheading">Welcome</span>
-                        <h1 class="mb-4">The Best Coffee Testing Experience</h1>
-                        <p class="mb-4 mb-md-5">Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3">Order Now</a> <a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">View Menu</a></p>
+                        <span class="subheading">@L["Welcome"]</span>
+                        <h1 class="mb-4">@L["The Best Coffee Testing Experience"]</h1>
+                        <p class="mb-4 mb-md-5">@L["Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế"]</p>
+                        <p><a href="/Home/shop" class="btn btn-primary p-3 px-xl-4 py-xl-3">@L["Order Now"]</a> <a href="/Home/menu" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">@L["View Menu"]</a></p>
                     </div>
 
                 </div>
@@ -39,10 +29,10 @@
                 <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
 
                     <div class="col-md-8 col-sm-12 text-center ftco-animate">
-                        <span class="subheading">Welcome</span>
-                        <h1 class="mb-4">Amazing Taste &amp; Beautiful Place</h1>
-                        <p class="mb-4 mb-md-5">Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3">Order Now</a> <a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">View Menu</a></p>
+                        <span class="subheading">@L["Welcome"]</span>
+                        <h1 class="mb-4">@L["Amazing Taste & Beautiful Place"]</h1>
+                        <p class="mb-4 mb-md-5">@L["Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế"]</p>
+                        <p><a href="/Home/shop" class="btn btn-primary p-3 px-xl-4 py-xl-3">@L["Order Now"]</a> <a href="/Home/menu" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">@L["View Menu"]</a></p>
                     </div>
 
                 </div>
@@ -55,10 +45,10 @@
                 <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
 
                     <div class="col-md-8 col-sm-12 text-center ftco-animate">
-                        <span class="subheading">Welcome</span>
-                        <h1 class="mb-4">Creamy Hot and Ready to Serve</h1>
-                        <p class="mb-4 mb-md-5">Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3">Order Now</a> <a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">View Menu</a></p>
+                        <span class="subheading">@L["Welcome"]</span>
+                        <h1 class="mb-4">@L["Creamy Hot and Ready to Serve"]</h1>
+                        <p class="mb-4 mb-md-5">@L["Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế"]</p>
+                        <p><a href="/Home/shop" class="btn btn-primary p-3 px-xl-4 py-xl-3">@L["Order Now"]</a> <a href="/Home/menu" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">@L["View Menu"]</a></p>
                     </div>
 
                 </div>
@@ -74,60 +64,60 @@
                         <div class="col-md-4 d-flex ftco-animate">
                             <div class="icon"><span class="icon-phone"></span></div>
                             <div class="text">
-                                <h3>(84) 0815757562</h3>
-                                <p>Huynh Thanh Son</p>
+                                <h3>(028) 0000 0000</h3>
+                                <p>Coffee Blend</p>
                             </div>
                         </div>
                         <div class="col-md-4 d-flex ftco-animate">
                             <div class="icon"><span class="icon-my_location"></span></div>
                             <div class="text">
-                                <h3>140, Le Trong Tan</h3>
-                                <p>Tay Thanh, Tan Phu, TP.HCM, VietNam</p>
+                                <h3>@L["140, Le Trong Tan"]</h3>
+                                <p>@L["Tay Thanh, Tan Phu, TP.HCM, VietNam"]</p>
                             </div>
                         </div>
                         <div class="col-md-4 d-flex ftco-animate">
                             <div class="icon"><span class="icon-clock-o"></span></div>
                             <div class="text">
-                                <h3>Open Monday-Friday</h3>
-                                <p>8:00am - 9:00pm</p>
+                                <h3>@L["Open Monday-Friday"]</h3>
+                                <p>@L["8:00am - 9:00pm"]</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="book p-4">
-                    <h3>Book a Table</h3>
+                    <h3>@L["Book a Table"]</h3>
                     <form action="#" class="appointment-form">
                         <div class="d-md-flex">
                             <div class="form-group">
-                                <input type="text" class="form-control" placeholder="First Name">
+                                <input type="text" class="form-control" placeholder="@L["First Name"]">
                             </div>
                             <div class="form-group ml-md-4">
-                                <input type="text" class="form-control" placeholder="Last Name">
+                                <input type="text" class="form-control" placeholder="@L["Last Name"]">
                             </div>
                         </div>
                         <div class="d-md-flex">
                             <div class="form-group">
                                 <div class="input-wrap">
                                     <div class="icon"><span class="ion-md-calendar"></span></div>
-                                    <input type="text" class="form-control appointment_date" placeholder="Date">
+                                    <input type="text" class="form-control appointment_date" placeholder="@L["Date"]">
                                 </div>
                             </div>
                             <div class="form-group ml-md-4">
                                 <div class="input-wrap">
                                     <div class="icon"><span class="ion-ios-clock"></span></div>
-                                    <input type="text" class="form-control appointment_time" placeholder="Time">
+                                    <input type="text" class="form-control appointment_time" placeholder="@L["Time"]">
                                 </div>
                             </div>
                             <div class="form-group ml-md-4">
-                                <input type="text" class="form-control" placeholder="Phone">
+                                <input type="text" class="form-control" placeholder="@L["Phone"]">
                             </div>
                         </div>
                         <div class="d-md-flex">
                             <div class="form-group">
-                                <textarea name="" id="" cols="30" rows="2" class="form-control" placeholder="Message"></textarea>
+                                <textarea name="" id="" cols="30" rows="2" class="form-control" placeholder="@L["Message"]"></textarea>
                             </div>
                             <div class="form-group ml-md-4">
-                                <input type="submit" value="Appointment" class="btn btn-white py-3 px-4">
+                                <input type="submit" value="@L["Appointment"]" class="btn btn-white py-3 px-4">
                             </div>
                         </div>
                     </form>
@@ -141,11 +131,11 @@
         <div class="one-half ftco-animate">
             <div class="overlap">
                 <div class="heading-section ftco-animate ">
-                    <span class="subheading">Discover</span>
-                    <h2 class="mb-4">Our Story</h2>
+                    <span class="subheading">@L["Discover"]</span>
+                    <h2 class="mb-4">@L["Our Story"]</h2>
                 </div>
                 <div>
-                    <p>Tại quán cafe của chúng tôi, mỗi tách cafe không chỉ đơn thuần là thức uống mà còn là trải nghiệm tinh tế, đưa bạn vào một hành trình cảm xúc. Đến với chúng tôi, bạn sẽ được đắm mình trong hương vị đậm đà và sự nồng ấm từ những hạt cafe chất lượng.</p>
+                    <p>@L["Tại quán cafe của chúng tôi, mỗi tách cafe không chỉ đơn thuần là thức uống mà còn là trải nghiệm tinh tế, đưa bạn vào một hành trình cảm xúc. Đến với chúng tôi, bạn sẽ được đắm mình trong hương vị đậm đà và sự nồng ấm từ những hạt cafe chất lượng."]</p>
                 </div>
             </div>
         </div>
@@ -160,9 +150,9 @@
                             <span class="flaticon-choices"></span>
                         </div>
                         <div class="media-body">
-                            <h3 class="heading">Easy to Order</h3>
-                            <p>Với phương châm mang lại sự thỏa mãn tuyệt đối, quán cafe của chúng tôi không ngừng sáng tạo và hoàn thiện từng ly cafe.</p>
-                        </div>  
+                            <h3 class="heading">@L["Easy to Order"]</h3>
+                            <p>@L["Với phương châm mang lại sự thỏa mãn tuyệt đối, quán cafe của chúng tôi không ngừng sáng tạo và hoàn thiện từng ly cafe."]</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4 ftco-animate">
@@ -171,8 +161,8 @@
                             <span class="flaticon-delivery-truck"></span>
                         </div>
                         <div class="media-body">
-                            <h3 class="heading">Fastest Delivery</h3>
-                            <p>Mỗi ngày tại quán cafe của chúng tôi là một niềm vui, khi được phục vụ những ly cafe thơm ngon, đậm đà.</p>
+                            <h3 class="heading">@L["Fastest Delivery"]</h3>
+                            <p>@L["Mỗi ngày tại quán cafe của chúng tôi là một niềm vui, khi được phục vụ những ly cafe thơm ngon, đậm đà."]</p>
                         </div>
                     </div>
                 </div>
@@ -182,8 +172,8 @@
                             <span class="flaticon-coffee-bean"></span>
                         </div>
                         <div class="media-body">
-                            <h3 class="heading">Quality Coffee</h3>
-                            <p>Với không gian ấm cúng và đầy phong cách, quán cafe của chúng tôi là điểm hẹn lý tưởng cho những người yêu thích cafe.</p>
+                            <h3 class="heading">@L["Quality Coffee"]</h3>
+                            <p>@L["Với không gian ấm cúng và đầy phong cách, quán cafe của chúng tôi là điểm hẹn lý tưởng cho những người yêu thích cafe."]</p>
                         </div>
                     </div>
                 </div>
@@ -196,32 +186,32 @@
             <div class="row align-items-center">
                 <div class="col-md-6 pr-md-5">
                     <div class="heading-section text-md-right ftco-animate">
-                        <span class="subheading">Discover</span>
-                        <h2 class="mb-4">Our Menu</h2>
-                        <p class="mb-4">"Với không gian ấm cúng và đầy phong cách, quán cafe của chúng tôi là điểm hẹn lý tưởng cho những người yêu thích cafe. Mỗi ly cafe tại đây được pha chế từ những hạt cafe được chọn lọc kỹ càng, đảm bảo mang lại hương vị tuyệt hảo và sự hài lòng cho mỗi khách hàng.</p>
-                        <p><a href="#" class="btn btn-primary btn-outline-primary px-4 py-3">View Full Menu</a></p>
+                        <span class="subheading">@L["Discover"]</span>
+                        <h2 class="mb-4">@L["Our Menu"]</h2>
+                        <p class="mb-4">@L["Với không gian ấm cúng và đầy phong cách, quán cafe của chúng tôi là điểm hẹn lý tưởng cho những người yêu thích cafe. Mỗi ly cafe tại đây được pha chế từ những hạt cafe được chọn lọc kỹ càng, đảm bảo mang lại hương vị tuyệt hảo và sự hài lòng cho mỗi khách hàng."]</p>
+                        <p><a href="/Home/menu" class="btn btn-primary btn-outline-primary px-4 py-3">@L["View Full Menu"]</a></p>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="menu-entry">
-                                <a href="#" class="img" style="background-image: url(/images/menu-1.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/capuchinodam.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry mt-lg-4">
-                                <a href="#" class="img" style="background-image: url(/images/menu-2.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/capuchinosua.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry">
-                                <a href="#" class="img" style="background-image: url(/images/menu-3.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/cafesuatuoi.jpg);"></a>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="menu-entry mt-lg-4">
-                                <a href="#" class="img" style="background-image: url(/images/menu-4.jpg);"></a>
+                                <a href="/Home/menu" class="img" style="background-image: url(/images/cafekemchay.jpg);"></a>
                             </div>
                         </div>
                     </div>
@@ -241,7 +231,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="100">0</strong>
-                                    <span>Coffee Branches</span>
+                                    <span>@L["Coffee Branches"]</span>
                                 </div>
                             </div>
                         </div>
@@ -250,7 +240,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="85">0</strong>
-                                    <span>Number of Awards</span>
+                                    <span>@L["Number of Awards"]</span>
                                 </div>
                             </div>
                         </div>
@@ -259,7 +249,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="10567">0</strong>
-                                    <span>Happy Customer</span>
+                                    <span>@L["Happy Customer"]</span>
                                 </div>
                             </div>
                         </div>
@@ -268,7 +258,7 @@
                                 <div class="text">
                                     <div class="icon"><span class="flaticon-coffee-cup"></span></div>
                                     <strong class="number" data-number="900">0</strong>
-                                    <span>Staff</span>
+                                    <span>@L["Staff"]</span>
                                 </div>
                             </div>
                         </div>
@@ -282,9 +272,9 @@
         <div class="container">
             <div class="row justify-content-center mb-5 pb-3">
                 <div class="col-md-7 heading-section ftco-animate text-center">
-                    <span class="subheading">Discover</span>
-                    <h2 class="mb-4">Best Coffee Sellers</h2>
-                    <p>"Cà phê nguyên chất, cảm xúc nguyên bản</p>
+                    <span class="subheading">@L["Discover"]</span>
+                    <h2 class="mb-4">@L["Best Coffee Sellers"]</h2>
+                    <p>@L["Cà phê nguyên chất, cảm xúc nguyên bản"]</p>
                 </div>
             </div>
             <div class="row">
@@ -292,12 +282,12 @@
                 {
                     <div class="col-md-3">
                         <div class="menu-entry">
-                            <a href="#" class="img" style="background-image: url('@item.HINHANH');"></a>
+                            <a href="/Home/menu" class="img" style="background-image: url('@item.HINHANH');"></a>
                             <div class="text text-center pt-4">
-                                <h3><a href="#">@item.TENHANG</a></h3>
-                                <p>@item.DVT</p>
-                                <p class="price"><span>@item.GIA VND</span></p>
-                                <p><a href="@Url.Action("ThemGioHang",   "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to Cart</a></p>
+                                <h3><a href="/Home/shop">@L[item.TENHANG]</a></h3>
+                                <p>@L[item.DVT]</p>
+                                <p class="price"><span>@L.Money(item.GIA)</span></p>
+                                <p><a href="@Url.Action("ThemGioHang",   "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">@L["Add to Cart"]</a></p>
                             </div>
                         </div>
                     </div>
@@ -341,476 +331,16 @@
         </div>
     </section>
 
-    <section class="ftco-menu mb-5 pb-5">
-        <div class="container" id="menu-scroll">
-            <div class="row justify-content-center mb-5">
-                <div class="col-md-7 heading-section text-center ftco-animate">
-                    <span class="subheading">Discover</span>
-                    <h2 class="mb-4">Our Products</h2>
-                    <p>"Cà phê nguyên chất, cảm xúc nguyên bản</p>
-                </div>
-            </div>
-            <div class="row d-md-flex">
-                <div class="col-lg-12 ftco-animate p-md-5">
-                    <div class="row">
-                        <div class="col-md-12 nav-link-wrap mb-5">
-                            <div class="nav ftco-animate nav-pills justify-content-center" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                <a class="nav-link active" id="v-pills-1-tab" data-toggle="pill" href="#v-pills-1" role="tab" aria-controls="v-pills-1" aria-selected="true">Main Dish</a>
-
-                                <a class="nav-link" id="v-pills-2-tab" data-toggle="pill" href="#v-pills-2" role="tab" aria-controls="v-pills-2" aria-selected="false">Drinks</a>
-
-                                <a class="nav-link" id="v-pills-3-tab" data-toggle="pill" href="#v-pills-3" role="tab" aria-controls="v-pills-3" aria-selected="false">Desserts</a>
-
-                                <a class="nav-link" id="v-pills-4-tab" data-toggle="pill" href="#v-pills-4" role="tab" aria-controls="v-pills-4" aria-selected="false">Coffee</a>
-
-                            </div>
-                        </div>
-                        <div class="col-md-12 d-flex align-items-center">
-
-                            <div class="tab-content ftco-animate col-md-12" id="v-pills-tabContent">
-
-                                <div class="tab-pane fade show active" id="v-pills-1" role="tabpanel" aria-labelledby="v-pills-1-tab">
-                                    <div class="row">
-
-                                        @foreach (var item in Model.Where(m => m.CATE_ID == 7))
-                                        {
-                                            @*<div class="pricing-entry d-flex ftco-animate">
-                                                    <div class="img" style="background-image: url('@item.HINHANH');"></div>
-                                                    <div class="desc pl-3">
-                                                        <div class="d-flex text align-items-center">
-                                                            <h3><span>@item.TENHANG</span></h3>
-                                                            <span class="price">@item.GIA</span>
-                                                        </div>
-                                                        <div class="d-block">
-                                                            <p>@item.DVT</p>
-                                                        </div>
-                                                    </div>
-                                                </div>*@
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">@item.TENHANG</a></h3>
-                                                        <p>@item.DVT</p>
-                                                        <p class="price"><span>@item.GIA VND</span></p>
-                                                        <p><a href="@Url.Action("ThemGioHang",   "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
-                                        @foreach (var item in Model.Where(m => m.CATE_ID == 8))
-                                        {
-                                            @*<div class="pricing-entry d-flex ftco-animate">
-                                                    <div class="img" style="background-image: url('@item.HINHANH');"></div>
-                                                    <div class="desc pl-3">
-                                                        <div class="d-flex text align-items-center">
-                                                            <h3><span>@item.TENHANG</span></h3>
-                                                            <span class="price">@item.GIA</span>
-                                                        </div>
-                                                        <div class="d-block">
-                                                            <p>@item.DVT</p>
-                                                        </div>
-                                                    </div>
-                                                </div>*@
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">@item.TENHANG</a></h3>
-                                                        <p>@item.DVT</p>
-                                                        <p class="price"><span>@item.GIA VND</span></p>
-                                                        <p><a href="@Url.Action("ThemGioHang", "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
-                                        @*<div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dish-2.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Grilled Beef</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dish-3.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Grilled Beef</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dish-4.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Grilled Beef</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dish-5.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Grilled Beef</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dish-6.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Grilled Beef</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>*@
-                                    </div>
-                                </div>
-
-                                <div class="tab-pane fade" id="v-pills-2" role="tabpanel" aria-labelledby="v-pills-2-tab">
-                                    <div class="row">
-
-                                        @foreach (var item in Model.Where(m => m.CATE_ID == 10))
-                                        {
-                                            @*<div class="pricing-entry d-flex ftco-animate">
-                                                    <div class="img" style="background-image: url('@item.HINHANH');"></div>
-                                                    <div class="desc pl-3">
-                                                        <div class="d-flex text align-items-center">
-                                                            <h3><span>@item.TENHANG</span></h3>
-                                                            <span class="price">@item.GIA</span>
-                                                        </div>
-                                                        <div class="d-block">
-                                                            <p>@item.DVT</p>
-                                                        </div>
-                                                    </div>
-                                                </div>*@
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">@item.TENHANG</a></h3>
-                                                        <p>@item.DVT</p>
-                                                        <p class="price"><span>@item.GIA VND</span></p>
-                                                        <p><a href="@Url.Action("ThemGioHang", "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
-                                        @*<div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-1.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Lemonade Juice</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-2.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Pineapple Juice</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-3.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Soda Drinks</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-4.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Lemonade Juice</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-5.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Pineapple Juice</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/drink-6.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Soda Drinks</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>*@
-                                    </div>
-                                </div>
-
-                                <div class="tab-pane fade" id="v-pills-3" role="tabpanel" aria-labelledby="v-pills-3-tab">
-                                    <div class="row">
-
-                                        @foreach (var item in Model.Where(m => m.CATE_ID == 9))
-                                        {
-                                            @*<div class="pricing-entry d-flex ftco-animate">
-                                                    <div class="img" style="background-image: url('@item.HINHANH');"></div>
-                                                    <div class="desc pl-3">
-                                                        <div class="d-flex text align-items-center">
-                                                            <h3><span>@item.TENHANG</span></h3>
-                                                            <span class="price">@item.GIA</span>
-                                                        </div>
-                                                        <div class="d-block">
-                                                            <p>@item.DVT</p>
-                                                        </div>
-                                                    </div>
-                                                </div>*@
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">@item.TENHANG</a></h3>
-                                                        <p>@item.DVT</p>
-                                                        <p class="price"><span>@item.GIA VND</span></p>
-                                                        <p><a href="@Url.Action("ThemGioHang", "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
-                                        @*<div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-1.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-2.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-3.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-4.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-5.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-6.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>*@
-                                    </div>
-                                </div>
-
-                                <div class="tab-pane fade" id="v-pills-4" role="tabpanel" aria-labelledby="v-pills-4-tab">
-                                    <div class="row">
-
-                                        @foreach (var item in Model.Where(m => m.CATE_ID == 11))
-                                        {
-                                            @*<div class="pricing-entry d-flex ftco-animate">
-                                                    <div class="img" style="background-image: url('@item.HINHANH');"></div>
-                                                    <div class="desc pl-3">
-                                                        <div class="d-flex text align-items-center">
-                                                            <h3><span>@item.TENHANG</span></h3>
-                                                            <span class="price">@item.GIA</span>
-                                                        </div>
-                                                        <div class="d-block">
-                                                            <p>@item.DVT</p>
-                                                        </div>
-                                                    </div>
-                                                </div>*@
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url('@item.HINHANH');"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">@item.TENHANG</a></h3>
-                                                        <p>@item.DVT</p>
-                                                        <p class="price"><span>@item.GIA VND</span></p>
-                                                        <p><a href="@Url.Action("ThemGioHang", "Home", new { id = item.ID, strUrl = (Context.Request.Path + Context.Request.QueryString).ToString() })" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
-                                        @*<div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-1.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-2.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-3.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-4.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-5.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4 text-center">
-                                                <div class="menu-wrap">
-                                                    <a href="#" class="menu-img img mb-4" style="background-image: url(/images/dessert-6.jpg);"></a>
-                                                    <div class="text">
-                                                        <h3><a href="#">Hot Cake Honey</a></h3>
-                                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
-                                                        <p class="price"><span>$2.90</span></p>
-                                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>*@
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+@await Html.PartialAsync("_ProductTabs", Model)
 
     <section class="ftco-section img" id="ftco-testimony" style="background-image: url(/images/bg_1.jpg);" data-stellar-background-ratio="0.5">
         <div class="overlay"></div>
         <div class="container">
             <div class="row justify-content-center mb-5">
                 <div class="col-md-7 heading-section text-center ftco-animate">
-                    <span class="subheading">Testimony</span>
-                    <h2 class="mb-4">Customers Says</h2>
-                    <p>"Cà phê nguyên chất, cảm xúc nguyên bản</p>
+                    <span class="subheading">@L["Testimony"]</span>
+                    <h2 class="mb-4">@L["Customers Says"]</h2>
+                    <p>@L["Cà phê nguyên chất, cảm xúc nguyên bản"]</p>
                 </div>
             </div>
         </div>
@@ -819,65 +349,65 @@
                 <div class="col-lg align-self-sm-end ftco-animate">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Quán cafe này thật tuyệt vời! Tôi đã thử rất nhiều loại cafe ở đây và mỗi lần đều cảm thấy hài lòng. Không gian quán ấm cúng, nhân viên thân thiện và cafe thì thật ngon. Đặc biệt, tôi rất thích cách bài trí hiện đại nhưng không kém phần sang trọng của quán. Đây chắc chắn sẽ là địa điểm lý tưởng cho những buổi hẹn hò hoặc làm việc.&rdquo;</p>
+                            <p>@L["Quán cafe này thật tuyệt vời! Tôi đã thử rất nhiều loại cafe ở đây và mỗi lần đều cảm thấy hài lòng. Không gian quán ấm cúng, nhân viên thân thiện và cafe thì thật ngon. Đặc biệt, tôi rất thích cách bài trí hiện đại nhưng không kém phần sang trọng của quán. Đây chắc chắn sẽ là địa điểm lý tưởng cho những buổi hẹn hò hoặc làm việc."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
-                                <img src="/images/person_1.jpg" alt="">
+                                <img src="/images/person_4.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony overlay">
                         <blockquote>
-                            <p>&ldquo;Mỗi buổi sáng, tôi thường đến quán cafe này để thưởng thức ly cafe và bắt đầu ngày mới. Hương vị cafe rất đậm đà và nguyên chất, khiến tôi cảm thấy đầy năng lượng. Nhân viên phục vụ tận tình và chuyên nghiệp. Thật tuyệt khi có một không gian yên tĩnh và thoải mái để thư giãn và làm việc.&rdquo;</p>
+                            <p>@L["Mỗi buổi sáng, tôi thường đến quán cafe này để thưởng thức ly cafe và bắt đầu ngày mới. Hương vị cafe rất đậm đà và nguyên chất, khiến tôi cảm thấy đầy năng lượng. Nhân viên phục vụ tận tình và chuyên nghiệp. Thật tuyệt khi có một không gian yên tĩnh và thoải mái để thư giãn và làm việc."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_2.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end ftco-animate">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Tôi rất thích tới đây vào những buổi chiều, ngồi bên cửa sổ và ngắm nhìn phố phường. Cafe thơm ngon, bánh ngọt kèm theo cũng rất hấp dẫn. Không gian quán rất ấm áp và dễ chịu, nhân viên thì luôn niềm nở và chu đáo. Đây là nơi lý tưởng để thư giãn sau một ngày làm việc mệt mỏi.&rdquo;</p>
+                            <p>@L["Tôi rất thích tới đây vào những buổi chiều, ngồi bên cửa sổ và ngắm nhìn phố phường. Cafe thơm ngon, bánh ngọt kèm theo cũng rất hấp dẫn. Không gian quán rất ấm áp và dễ chịu, nhân viên thì luôn niềm nở và chu đáo. Đây là nơi lý tưởng để thư giãn sau một ngày làm việc mệt mỏi."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_3.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end">
                     <div class="testimony overlay">
                         <blockquote>
-                            <p>&ldquo;Đây là quán cafe tôi yêu thích nhất! Hương vị cafe ở đây thật đặc biệt, không giống bất cứ đâu tôi từng thử. Nhân viên rất thân thiện và luôn làm cho tôi cảm thấy thoải mái. Không gian quán thoáng đãng, có nhiều cây xanh tạo cảm giác rất thư giãn. Một điểm đến tuyệt vời cho bất kỳ ai yêu thích cafe.&rdquo;</p>
+                            <p>@L["Đây là quán cafe tôi yêu thích nhất! Hương vị cafe ở đây thật đặc biệt, không giống bất cứ đâu tôi từng thử. Nhân viên rất thân thiện và luôn làm cho tôi cảm thấy thoải mái. Không gian quán thoáng đãng, có nhiều cây xanh tạo cảm giác rất thư giãn. Một điểm đến tuyệt vời cho bất kỳ ai yêu thích cafe."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_2.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg align-self-sm-end ftco-animate">
                     <div class="testimony">
                         <blockquote>
-                            <p>&ldquo;Quán cafe này không chỉ thu hút bởi hương vị tuyệt vời của những ly cafe mà còn bởi không gian thiết kế tinh tế và ấm cúng. Tôi thường đến đây để làm việc và gặp gỡ bạn bè. Nhân viên rất nhiệt tình và thân thiện, luôn đảm bảo rằng tôi có trải nghiệm tốt nhất.&rdquo;</p>
+                            <p>@L["Quán cafe này không chỉ thu hút bởi hương vị tuyệt vời của những ly cafe mà còn bởi không gian thiết kế tinh tế và ấm cúng. Tôi thường đến đây để làm việc và gặp gỡ bạn bè. Nhân viên rất nhiệt tình và thân thiện, luôn đảm bảo rằng tôi có trải nghiệm tốt nhất."]</p>
                         </blockquote>
                         <div class="author d-flex mt-4">
                             <div class="image mr-3 align-self-center">
                                 <img src="/images/person_3.jpg" alt="">
                             </div>
-                            <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                            <div class="name align-self-center"><span class="position">@L["Khách hàng"]</span></div>
                         </div>
                     </div>
                 </div>
@@ -889,58 +419,15 @@
         <div class="container">
             <div class="row justify-content-center mb-5 pb-3">
                 <div class="col-md-7 heading-section ftco-animate text-center">
-                    <h2 class="mb-4">Recent from blog</h2>
-                    <p>"Cà phê nguyên chất, cảm xúc nguyên bản</p>
+                    <h2 class="mb-4">@L["Recent from blog"]</h2>
+                    <p>@L["Cà phê nguyên chất, cảm xúc nguyên bản"]</p>
                 </div>
             </div>
             <div class="row d-flex">
-                <div class="col-md-4 d-flex ftco-animate">
-                    <div class="blog-entry align-self-stretch">
-                        <a href="blog-single.html" class="block-20" style="background-image: url('/images/image_1.jpg');">
-                        </a>
-                        <div class="text py-4 d-block">
-                            <div class="meta">
-                                <div><a href="#">Sept 10, 2018</a></div>
-                                <div><a href="#">Admin</a></div>
-                                <div><a href="#" class="meta-chat"><span class="icon-chat"></span> 3</a></div>
-                            </div>
-                            <h3 class="heading mt-2"><a href="#">The Delicious Pizza</a></h3>
-                            <p>Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 d-flex ftco-animate">
-                    <div class="blog-entry align-self-stretch">
-                        <a href="blog-single.html" class="block-20" style="background-image: url('/images/image_2.jpg');">
-                        </a>
-                        <div class="text py-4 d-block">
-                            <div class="meta">
-                                <div><a href="#">Sept 10, 2018</a></div>
-                                <div><a href="#">Admin</a></div>
-                                <div><a href="#" class="meta-chat"><span class="icon-chat"></span> 3</a></div>
-                            </div>
-                            <h3 class="heading mt-2"><a href="#">The Delicious Pizza</a></h3>
-                            <p>Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 d-flex ftco-animate">
-                    <div class="blog-entry align-self-stretch">
-                        <a href="blog-single.html" class="block-20" style="background-image: url('/images/image_3.jpg');">
-                        </a>
-                        <div class="text py-4 d-block">
-                            <div class="meta">
-                                <div><a href="#">Sept 10, 2018</a></div>
-                                <div><a href="#">Admin</a></div>
-                                <div><a href="#" class="meta-chat"><span class="icon-chat"></span> 3</a></div>
-                            </div>
-                            <h3 class="heading mt-2"><a href="#">The Delicious Pizza</a></h3>
-                            <p>Chúng tôi tin rằng, một ly cafe ngon bắt nguồn từ những hạt cafe nguyên chất và quy trình pha chế tinh tế</p>
-                        </div>
-                    </div>
-                </div>
+                @foreach (var post in BlogPost.All)
+                {
+                    @await Html.PartialAsync("_BlogCard", post)
+                }
             </div>
         </div>
     </section>
-</body>
-</html>

@@ -1,25 +1,12 @@
-
-@{
-    ViewBag.Title = "GetWeather";
-    Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
-}
-
 @model dynamic
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thông tin thời tiết</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background-color: #f4f4f9;
-            color: #333;
-        }
-
-        h2 {
+@{
+    ViewBag.Title = "Thông tin thời tiết";
+    Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
+    int count = Model == null ? 0 : Model.hourly.time.Count;
+    DateTime? day = null;
+}
+<style>
+        .weather-title {
             text-align: center;
             color: #ffd800;
             margin-bottom: 20px;
@@ -76,7 +63,7 @@
             font-weight: bold;
         }
 
-        h3 {
+        .weather-day {
             margin-top: 20px;
             margin-bottom: 20px;
         }
@@ -104,119 +91,33 @@
             z-index: 3;
         }
     </style>
-</head>
-<body>
-    <h2>Thông tin thời tiết theo giờ</h2>
-    @{
-        int temp = 0;
-    }
-    @if (Model != null)
+<h2 class="weather-title">@L["Thông tin thời tiết theo giờ"]</h2>
+@if (count == 0)
+{
+    <p class="text-center">@L["Không có dữ liệu thời tiết."]</p>
+}
+<div class="weather-container">
+    @for (int i = 0; i < count; i++)
     {
-        for (int i = 0; i < Model.hourly.time.Count; i++)
+        var time = DateTime.Parse((string)Model.hourly.time[i]);
+        double temperature = Model.hourly.temperature_2m[i];
+        int rain = Model.hourly.precipitation_probability[i] ?? 0;
+        var rainy = rain >= 50;
+        if (time.Date != day)
         {
-            string datetimeStr_out = Model.hourly.time[i];
-
-            // Chuyển đổi chuỗi thành đối tượng DateTime
-            DateTime datetimeObj_out = DateTime.Parse(datetimeStr_out);
-
-            // Lấy ngày, tháng, năm
-            int year_out = datetimeObj_out.Year;
-            int month_out = datetimeObj_out.Month;
-            int day_out = datetimeObj_out.Day;
-
-            if (day_out != temp)
-            {
-                temp = day_out;
-
-                <div class="weather-container">
-                    <h3>Ngày: @day_out/@month_out/@year_out</h3>
-                </div>
-
-                <div class="weather-container">
-
-
-                    @for (int j = 0; j < Model.hourly.time.Count; j++)
-                    {
-                        string datetimeStr = Model.hourly.time[j];
-
-                        // Chuyển đổi chuỗi thành đối tượng DateTime
-                        DateTime datetimeObj = DateTime.Parse(datetimeStr);
-
-                        // Lấy ngày, tháng, năm
-                        int year = datetimeObj.Year;
-                        int month = datetimeObj.Month;
-                        int day = datetimeObj.Day;
-
-
-
-                        // Lấy giờ
-                        int hour = datetimeObj.Hour;
-                        int minute = datetimeObj.Minute;
-
-                        string hour_str = "";
-                        string minute_str = "";
-
-                        minute_str = minute.ToString() + '0';
-
-
-                        if (hour < 10)
-                        {
-                            hour_str = '0' + hour.ToString();
-                        }
-                        else
-                        {
-                            hour_str = hour.ToString();
-                        }
-
-
-                        if (day == day_out)
-                        {
-                            if (@Model.hourly.precipitation_probability[j] >= 50)
-                            {
-                                <div class="weather-card background" style="border: 4px solid #01CDD4; background-image: url('/images/Screenshot 2024-12-07 164321.png');">
-                                    <div class="background-blur" style="backdrop-filter: blur(5px)"></div>
-                                    <div class="card-content">
-                                        @*<div class="time">@Model.hourly.time[i]</div>*@
-                                        <div class="time ngay" style="color: #ffffff">Ngày: @day/@month/@year</div>
-                                        <div class="time gio">Giờ: @hour_str:@minute_str</div>
-                                        @if (@Model.hourly.temperature_2m[j] >= 30)
-                                        {
-                                            <div class="temperature" style="color: #e74c3c;">@Model.hourly.temperature_2m[j]°C</div>
-                                        }
-                                        else
-                                        {
-                                            <div class="temperature" style="color: #80FF4D;">@Model.hourly.temperature_2m[j]°C</div>
-                                        }
-                                        <div class="precipitation">Mưa: @Model.hourly.precipitation_probability[j]%</div>
-                                    </div>
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="weather-card">
-                                    @*<div class="time">@Model.hourly.time[i]</div>*@
-                                    <div class="time ngay">Ngày: @day/@month/@year</div>
-                                    <div class="time gio">Giờ: @hour_str:@minute_str</div>
-                                    @if (@Model.hourly.temperature_2m[j] >= 27)
-                                    {
-                                        <div class="temperature" style="color: #e74c3c;">@Model.hourly.temperature_2m[j]°C</div>
-                                    }
-                                    else
-                                    {
-                                        <div class="temperature" style="color: #80FF4D;">@Model.hourly.temperature_2m[j]°C</div>
-                                    }
-                                    <div class="precipitation">Mưa: @Model.hourly.precipitation_probability[j]%</div>
-                                </div>
-                            }
-                        }
-                    }
-                </div>
-            }
+            day = time.Date;
+            <h3 class="weather-day w-100 text-center">@L.Date(day)</h3>
         }
+        <div class="weather-card @(rainy ? "background" : "")" style="@(rainy ? "border: 4px solid #01CDD4; background-image: url('/images/Screenshot 2024-12-07 164321.png');" : "")">
+            @if (rainy)
+            {
+                <div class="background-blur" style="backdrop-filter: blur(5px)"></div>
+            }
+            <div class="card-content">
+                <div class="time gio">@L["Giờ:"] @time.ToString("HH:mm")</div>
+                <div class="temperature" style="color: @(temperature >= (rainy ? 30 : 27) ? "#e74c3c" : "#2e9e4f");">@temperature°C</div>
+                <div class="precipitation">@L["Mưa:"] @rain%</div>
+            </div>
+        </div>
     }
-    else
-    {
-        <p>Không có dữ liệu thời tiết.</p>
-    }
-</body>
-</html>
+</div>

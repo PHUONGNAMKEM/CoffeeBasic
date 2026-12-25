@@ -1,11 +1,12 @@
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace DOAN_CLOUND.Controllers
 {
     [AdminOnly]
-    public class CategoryController(WebCafeDataContext db) : Controller
+    public class CategoryController(WebCafeDataContext db, Lang lang) : Controller
     {
         // Thêm category
         [HttpGet] 
@@ -24,7 +25,7 @@ namespace DOAN_CLOUND.Controllers
                     var existingCategory = db.CATEGORies.FirstOrDefault(c => c.NAME ==  category.NAME);
                     if (existingCategory != null)
                     {
-                        ModelState.AddModelError("", "Tên danh mục đã tồn tại. Vui lòng chọn tên khác.");
+                        ModelState.AddModelError("", lang["Tên danh mục đã tồn tại. Vui lòng chọn tên khác."]);
                         return View(category);
                     }
                     db.CATEGORies.Add(category); // Thêm đối tượng vào bảng CATEGORIES
@@ -32,9 +33,9 @@ namespace DOAN_CLOUND.Controllers
 
                     return RedirectToAction("Index_Category", "Home");
                 }
-                catch (Exception ex)
+                catch (DbUpdateException)
                 {
-                    ModelState.AddModelError("", "Có lỗi xảy ra khi lưu danh mục: " + ex.Message);
+                    ModelState.AddModelError("", lang["Có lỗi xảy ra khi lưu dữ liệu."]);
                 }
             }
             return View(category);
@@ -61,7 +62,12 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
             db.CATEGORies.Remove(category);
-            db.SaveChanges();
+            try { db.SaveChanges(); }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("", lang["Không thể xoá vì đang được dùng ở nơi khác."]);
+                return View(category);
+            }
             return RedirectToAction("Index_Category", "Home");
         }
 

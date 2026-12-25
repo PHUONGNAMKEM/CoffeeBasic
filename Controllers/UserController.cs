@@ -1,11 +1,12 @@
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace DOAN_CLOUND.Controllers
 {
     [AdminOnly]
-    public class UserController(WebCafeDataContext db, IPasswordHasher<USER> hasher) : Controller
+    public class UserController(WebCafeDataContext db, IPasswordHasher<USER> hasher, Lang lang) : Controller
     {
         // Thêm user
         [HttpGet]
@@ -24,12 +25,12 @@ namespace DOAN_CLOUND.Controllers
                     var existingUser = db.USERs.FirstOrDefault(c => c.USERNAME == user.USERNAME);
                     if (existingUser != null)
                     {
-                        ModelState.AddModelError("", "Username đã tồn tại. Vui lòng chọn tên khác.");
+                        ModelState.AddModelError("", lang["Username đã tồn tại. Vui lòng chọn tên khác."]);
                         return View(user);
                     }
                     if (string.IsNullOrEmpty(user.PASSWORD))
                     {
-                        ModelState.AddModelError("PASSWORD", "Vui lòng nhập mật khẩu.");
+                        ModelState.AddModelError("PASSWORD", lang["Vui lòng nhập mật khẩu."]);
                         return View(user);
                     }
                     user.PASSWORD = hasher.HashPassword(user, user.PASSWORD);
@@ -38,9 +39,9 @@ namespace DOAN_CLOUND.Controllers
 
                     return RedirectToAction("Index_User", "Home");
                 }
-                catch (Exception ex)
+                catch (DbUpdateException)
                 {
-                    ModelState.AddModelError("", "Có lỗi xảy ra khi lưu dữ liệu người dùng: " + ex.Message);
+                    ModelState.AddModelError("", lang["Có lỗi xảy ra khi lưu dữ liệu."]);
                 }
             }
             return View(user);
@@ -67,7 +68,12 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
             db.USERs.Remove(user);
-            db.SaveChanges();
+            try { db.SaveChanges(); }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("", lang["Không thể xoá vì đang được dùng ở nơi khác."]);
+                return View(user);
+            }
             return RedirectToAction("Index_User", "Home");
         }
 

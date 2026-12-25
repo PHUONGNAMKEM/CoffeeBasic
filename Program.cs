@@ -1,9 +1,13 @@
 using System.Globalization;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.WebEncoders;
 
 // Số và ngày hiển thị giống nhau trên Windows lẫn Linux
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
@@ -24,17 +28,29 @@ builder.Services.AddSession(o =>
     o.Cookie.IsEssential = true;
     o.Cookie.SameSite = SameSiteMode.Lax;
 });
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<Lang>();
+builder.Services.AddSingleton<ProductImages>();
+// Giữ nguyên chữ tiếng Việt trong HTML thay vì đổi thành mã &#x...;
+builder.Services.Configure<WebEncoderOptions>(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 var keys = builder.Configuration["DataProtection:Path"];
 if (!string.IsNullOrEmpty(keys))
     builder.Services.AddDataProtection().SetApplicationName("cafe").PersistKeysToFileSystem(new DirectoryInfo(keys));
 
 var app = builder.Build();
+Lang.Load(app.Environment.ContentRootPath);
 app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/loi");
 app.UseStaticFiles();
+var uploads = app.Configuration["Uploads:Path"];
+if (!string.IsNullOrEmpty(uploads))
+{
+    Directory.CreateDirectory(uploads);
+    app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(uploads), RequestPath = "/uploads" });
+}
 // Link trong giao diện gốc có đuôi .cshtml, ví dụ /Home/menu.cshtml
 app.Use((context, next) =>
 {
@@ -48,7 +64,8 @@ app.UseSession();
 
 app.MapGet("/health", async (WebCafeDataContext db) =>
     await db.Database.CanConnectAsync() ? Results.Ok("ok") : Results.StatusCode(503));
-app.Map("/loi", () => Results.Content("Có lỗi xảy ra. Vui lòng quay lại sau.", "text/plain; charset=utf-8", statusCode: 500));
+app.MapGet("/lang/{code}", Lang.Switch);
+app.Map("/loi", (Lang lang) => Results.Content(lang["Có lỗi xảy ra. Vui lòng quay lại sau."], "text/plain; charset=utf-8", statusCode: 500));
 app.MapControllerRoute("Default", "{controller=Home}/{action=index}/{id?}");
 
 await AdminSeeder.Run(app);

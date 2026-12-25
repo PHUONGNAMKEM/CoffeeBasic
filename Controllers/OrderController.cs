@@ -1,11 +1,12 @@
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace DOAN_CLOUND.Controllers
 {
     [AdminOnly]
-    public class OrderController(WebCafeDataContext db) : Controller
+    public class OrderController(WebCafeDataContext db, Lang lang) : Controller
     {
         // Thêm Order
         [HttpGet]
@@ -24,7 +25,7 @@ namespace DOAN_CLOUND.Controllers
                     var existingOrder = db.ORDERs.FirstOrDefault(o => o.MAHOADON == order.MAHOADON);
                     if (existingOrder != null)
                     {
-                        ModelState.AddModelError("", "Hóa đơn đã tồn tại. Vui lòng chọn hóa đơn khác.");
+                        ModelState.AddModelError("", lang["Hóa đơn đã tồn tại. Vui lòng chọn hóa đơn khác."]);
                         return View(order);
                     }
                     db.ORDERs.Add(order); // Thêm đối tượng vào bảng ORDER
@@ -32,9 +33,9 @@ namespace DOAN_CLOUND.Controllers
 
                     return RedirectToAction("Index_Order", "Home");
                 }
-                catch (Exception ex)
+                catch (DbUpdateException)
                 {
-                    ModelState.AddModelError("", "Có lỗi xảy ra khi lưu hóa đơn: " + ex.Message);
+                    ModelState.AddModelError("", lang["Có lỗi xảy ra khi lưu dữ liệu."]);
                 }
             }
             return View(order);
@@ -60,8 +61,14 @@ namespace DOAN_CLOUND.Controllers
             {
                 return NotFound();
             }
+            // Chi tiết thuộc về đơn hàng nên xoá cùng
+            using var tran = db.Database.BeginTransaction();
+            db.ORDER_DETAILs.RemoveRange(db.ORDER_DETAILs.Where(x => x.MAHOADON == mahoadon));
+            db.SaveChanges();
+            db.Entry(order).Reload(); // trigger vừa đổi TONGGIA
             db.ORDERs.Remove(order);
             db.SaveChanges();
+            tran.Commit();
             return RedirectToAction("Index_Order", "Home");
         }
 

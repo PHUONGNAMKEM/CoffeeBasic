@@ -5,15 +5,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DOAN_CLOUND.Controllers
 {
-    public class HomeController(WebCafeDataContext db, IPasswordHasher<USER> hasher) : Controller
+    public class HomeController(WebCafeDataContext db, IPasswordHasher<USER> hasher, Lang lang) : Controller
     {
         public ActionResult about() => View();
-        public ActionResult blog_single() => View();
+        public ActionResult blog_single(int id = 1)
+        {
+            var post = Array.Find(BlogPost.All, p => p.Id == id);
+            return post == null ? NotFound() : View(post);
+        }
+
         public ActionResult blog() => View();
-        public ActionResult cart() => View();
-        public ActionResult checkout() => View();
+        // Ba trang mẫu của template, chuyển sang trang thật
+        public ActionResult cart() => RedirectToAction("GioHang");
+        public ActionResult checkout() => RedirectToAction("DatHang");
+        public ActionResult product_single() => RedirectToAction("shop");
         public ActionResult contact() => View();
-        public ActionResult product_single() => View();
         public ActionResult services() => View();
 
         public ActionResult menu() => View(db.PRODUCTs.AsNoTracking().ToList());
@@ -42,15 +48,16 @@ namespace DOAN_CLOUND.Controllers
             string taikhoan = fc["TenDN"], matkhau = fc["Matkhau"];
             bool kiemtra = true;
 
-            if (string.IsNullOrEmpty(hoten)) { ViewData["Loi1"] = "Ho ten khong duoc de trong"; kiemtra = false; }
-            if (string.IsNullOrEmpty(dienthoai)) { ViewData["Loi5"] = "Dien Thoai khong duoc de trong"; kiemtra = false; }
-            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi2"] = "Ten dang nhap khong duoc de trong"; kiemtra = false; }
-            else if (db.USERs.Any(u => u.USERNAME == taikhoan)) { ViewData["Loi2"] = "Ten dang nhap da ton tai"; kiemtra = false; }
-            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi3"] = "Mat Khau khong duoc de trong"; kiemtra = false; }
+            if (string.IsNullOrEmpty(hoten)) { ViewData["Loi1"] = lang["Vui lòng nhập họ tên."]; kiemtra = false; }
+            if (string.IsNullOrEmpty(dienthoai)) { ViewData["Loi5"] = lang["Vui lòng nhập số điện thoại."]; kiemtra = false; }
+            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi2"] = lang["Vui lòng nhập tên đăng nhập."]; kiemtra = false; }
+            else if (db.USERs.Any(u => u.USERNAME == taikhoan)) { ViewData["Loi2"] = lang["Tên đăng nhập đã tồn tại."]; kiemtra = false; }
+            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi3"] = lang["Vui lòng nhập mật khẩu."]; kiemtra = false; }
+            if (kiemtra && matkhau != fc["ReMatkhau"]) { ViewData["Loi4"] = lang["Mật khẩu nhập lại không khớp."]; kiemtra = false; }
             if (hoten?.Length > 100 || dienthoai?.Length > 20 || email?.Length > 100 || diachi?.Length > 200
                 || taikhoan?.Length > 50 || matkhau?.Length > 100)
             {
-                ViewData["Loi1"] = "Thong tin nhap qua dai";
+                ViewData["Loi1"] = lang["Thông tin nhập quá dài."];
                 kiemtra = false;
             }
             if (!kiemtra) return View();
@@ -73,14 +80,14 @@ namespace DOAN_CLOUND.Controllers
         {
             string taikhoan = fc["TenDN"], matkhau = fc["Matkhau"];
             bool kiemtra = true;
-            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi1"] = "Ten dang nhap khong duoc de trong"; kiemtra = false; }
-            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi2"] = "Mat Khau khong duoc de trong"; kiemtra = false; }
+            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi1"] = lang["Vui lòng nhập tên đăng nhập."]; kiemtra = false; }
+            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi2"] = lang["Vui lòng nhập mật khẩu."]; kiemtra = false; }
             if (!kiemtra) return View();
 
             var us = db.USERs.AsNoTracking().FirstOrDefault(c => c.USERNAME == taikhoan);
             if (us?.PASSWORD == null || hasher.VerifyHashedPassword(us, us.PASSWORD, matkhau) == PasswordVerificationResult.Failed)
             {
-                ViewBag.TB = "Đăng Nhập Thất Bại, Sai Tài Khoản Hoặc Mật Khẩu";
+                ViewBag.TB = lang["Đăng nhập thất bại, sai tài khoản hoặc mật khẩu."];
                 return View();
             }
 
@@ -148,8 +155,8 @@ namespace DOAN_CLOUND.Controllers
             HttpContext.Session.LuuGioHang(gio);
             return Json(new
             {
-                totalAmount = sanpham.Thanhtien,
-                cartTotal = gio.Sum(x => x.Thanhtien),
+                totalAmount = lang.Money(sanpham.Thanhtien),
+                cartTotal = lang.Money(gio.Sum(x => x.Thanhtien)),
                 quantityTotal = gio.Sum(x => x.Soluong)
             });
         }

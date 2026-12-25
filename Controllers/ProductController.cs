@@ -1,11 +1,12 @@
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace DOAN_CLOUND.Controllers
 {
     [AdminOnly]
-    public class ProductController(WebCafeDataContext db) : Controller
+    public class ProductController(WebCafeDataContext db, ProductImages images, Lang lang) : Controller
     {
         // Thêm Order
         [HttpGet]
@@ -15,8 +16,9 @@ namespace DOAN_CLOUND.Controllers
         }
 
         [HttpPost]
-        public ActionResult Create_Product(PRODUCT product)
+        public ActionResult Create_Product(PRODUCT product, IFormFile imageFile)
         {
+            CheckImage(imageFile);
             if (ModelState.IsValid)
             {
                 try
@@ -24,17 +26,18 @@ namespace DOAN_CLOUND.Controllers
                     var existingProduct = db.PRODUCTs.FirstOrDefault(c => c.TENHANG == product.TENHANG);
                     if (existingProduct != null)
                     {
-                        ModelState.AddModelError("", "Tên danh mục đã tồn tại. Vui lòng chọn tên khác.");
+                        ModelState.AddModelError("", lang["Tên món đã tồn tại. Vui lòng chọn tên khác."]);
                         return View(product);
                     }
+                    if (imageFile != null) product.HINHANH = images.Save(imageFile);
                     db.PRODUCTs.Add(product); // Thêm đối tượng vào bảng PRODUCTs
                     db.SaveChanges(); // Lưu thay đổi vào cơ sở dữ liệu
 
                     return RedirectToAction("Index_Products", "Home");
                 }
-                catch (Exception ex)
+                catch (DbUpdateException)
                 {
-                    ModelState.AddModelError("", "Có lỗi xảy ra khi lưu danh mục: " + ex.Message);
+                    ModelState.AddModelError("", lang["Có lỗi xảy ra khi lưu dữ liệu."]);
                 }
             }
             return View(product);
@@ -61,7 +64,13 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
             db.PRODUCTs.Remove(product);
-            db.SaveChanges();
+            try { db.SaveChanges(); }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("", lang["Không thể xoá vì đang được dùng ở nơi khác."]);
+                return View(product);
+            }
+            images.Delete(product.HINHANH);
             return RedirectToAction("Index_Products", "Home");
         }
 
@@ -78,7 +87,7 @@ namespace DOAN_CLOUND.Controllers
         }
 
         [HttpPost]
-        public ActionResult Update_Product(PRODUCT updatedProduct)
+        public ActionResult Update_Product(PRODUCT updatedProduct, IFormFile imageFile)
         {
             PRODUCT product = db.PRODUCTs.SingleOrDefault(c => c.ID == updatedProduct.ID);
             if (product == null)
@@ -86,17 +95,35 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            CheckImage(imageFile);
+            if (!ModelState.IsValid)
+            {
+                updatedProduct.HINHANH = product.HINHANH;
+                return View(updatedProduct);
+            }
+
             product.TENHANG = updatedProduct.TENHANG;
             product.DVT = updatedProduct.DVT;
             product.CATE_ID = updatedProduct.CATE_ID;
-            product.HINHANH = updatedProduct.HINHANH;
+            if (imageFile != null) // không chọn ảnh mới thì giữ ảnh cũ
+            {
+                images.Delete(product.HINHANH);
+                product.HINHANH = images.Save(imageFile);
+            }
             product.GIA = updatedProduct.GIA;
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_Products", "Home");
         }
 
+        private void CheckImage(IFormFile file)
+        {
+            if (file != null && !ProductImages.IsAllowed(file))
+                ModelState.AddModelError("HINHANH", lang["Vui lòng chọn ảnh .jpg, .jpeg, .png, .gif hoặc .webp."]);
+        }
+
         public ActionResult Search(string name)
         {
+            name ??= "";
             List<PRODUCT> item = db.PRODUCTs.Where(sp => sp.TENHANG.Contains(name)).ToList();
             return View(item);
         }

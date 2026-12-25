@@ -1,32 +1,27 @@
 
 @{
-    ViewBag.Title = "Index_Order_Details_Id";
+    ViewBag.Title = "Order Details";
     Layout = "~/Views/Shared/_LayoutPage.cshtml";
 }
 
-<h2>Index_Order_Details_Id</h2>
 
 @model IEnumerable<DOAN_CLOUND.Models.ORDER_DETAIL>
 
-@*<p>
-        @Html.ActionLink("Create New", "Create_Order_Detail", "Order_Detail")
-
-    </p>*@
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.MAHOADON)
+            @L["MAHOADON"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.MASP)
+            @L["MASP"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.SOLUONG)
+            @L["SOLUONG"]
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.GIA)
+            @L["GIA"]
         </th>
-        <th>TINHNANG</th>
+        <th>@L["FEATURE"]</th>
     </tr>
 
     @foreach (var item in Model)
@@ -42,12 +37,11 @@
                 @Html.DisplayFor(modelItem => item.SOLUONG)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.GIA)
+                @L.Money(item.GIA ?? 0)
             </td>
             <td>
-                @Html.ActionLink("Edit", "Update_Order_Detail", "Order_Detail", new { mahoadon = item.MAHOADON, masp = item.MASP }, null)|
-                @Html.ActionLink("Details", "Details", "Order_Detail", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete_Order_Detail", "Order_Detail", new { mahoadon = item.MAHOADON, masp = item.MASP }, null)
+                @Html.ActionLink(L["Edit"], "Update_Order_Detail", "Order_Detail", new { mahoadon = item.MAHOADON, masp = item.MASP }, null)|
+                @Html.ActionLink(L["Delete"], "Delete_Order_Detail", "Order_Detail", new { mahoadon = item.MAHOADON, masp = item.MASP }, null)
             </td>
         </tr>
     }

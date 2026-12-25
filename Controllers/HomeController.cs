@@ -1,0 +1,201 @@
+using DOAN_CLOUND.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace DOAN_CLOUND.Controllers
+{
+    public class HomeController(WebCafeDataContext db, IPasswordHasher<USER> hasher) : Controller
+    {
+        public ActionResult about() => View();
+        public ActionResult blog_single() => View();
+        public ActionResult blog() => View();
+        public ActionResult cart() => View();
+        public ActionResult checkout() => View();
+        public ActionResult contact() => View();
+        public ActionResult product_single() => View();
+        public ActionResult services() => View();
+
+        public ActionResult menu() => View(db.PRODUCTs.AsNoTracking().ToList());
+        public ActionResult shop() => View(db.PRODUCTs.AsNoTracking().ToList());
+        public ActionResult index() => View(db.PRODUCTs.AsNoTracking().ToList());
+
+        // ===== Trang quản lý =====
+        [AdminOnly] public ActionResult Index_Products() => View(db.PRODUCTs.AsNoTracking().ToList());
+        [AdminOnly] public ActionResult Index_Category() => View(db.CATEGORies.AsNoTracking().ToList());
+        [AdminOnly] public ActionResult Index_User() => View(db.USERs.AsNoTracking().ToList());
+        [AdminOnly] public ActionResult Index_Order() => View(db.ORDERs.AsNoTracking().ToList());
+        [AdminOnly] public ActionResult Index_Order_Details() => View(db.ORDER_DETAILs.AsNoTracking().ToList());
+
+        [AdminOnly]
+        public ActionResult Index_Order_Details_Id(int mahd) =>
+            View(db.ORDER_DETAILs.AsNoTracking().Where(x => x.MAHOADON == mahd).ToList());
+
+        // ===== Đăng ký, đăng nhập =====
+        [HttpGet]
+        public ActionResult DangKy() => View();
+
+        [HttpPost]
+        public ActionResult DangKy(IFormCollection fc)
+        {
+            string hoten = fc["HotenKH"], dienthoai = fc["Dienthoai"], email = fc["Email"], diachi = fc["Diachi"];
+            string taikhoan = fc["TenDN"], matkhau = fc["Matkhau"];
+            bool kiemtra = true;
+
+            if (string.IsNullOrEmpty(hoten)) { ViewData["Loi1"] = "Ho ten khong duoc de trong"; kiemtra = false; }
+            if (string.IsNullOrEmpty(dienthoai)) { ViewData["Loi5"] = "Dien Thoai khong duoc de trong"; kiemtra = false; }
+            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi2"] = "Ten dang nhap khong duoc de trong"; kiemtra = false; }
+            else if (db.USERs.Any(u => u.USERNAME == taikhoan)) { ViewData["Loi2"] = "Ten dang nhap da ton tai"; kiemtra = false; }
+            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi3"] = "Mat Khau khong duoc de trong"; kiemtra = false; }
+            if (hoten?.Length > 100 || dienthoai?.Length > 20 || email?.Length > 100 || diachi?.Length > 200
+                || taikhoan?.Length > 50 || matkhau?.Length > 100)
+            {
+                ViewData["Loi1"] = "Thong tin nhap qua dai";
+                kiemtra = false;
+            }
+            if (!kiemtra) return View();
+
+            var user = new USER
+            {
+                HOTEN = hoten, DIACHI = diachi, EMAIL = email, SODT = dienthoai, USERNAME = taikhoan, ROLE = "USER"
+            };
+            user.PASSWORD = hasher.HashPassword(user, matkhau);
+            db.USERs.Add(user);
+            db.SaveChanges();
+            return RedirectToAction("DangNhap", "Home");
+        }
+
+        [HttpGet]
+        public ActionResult DangNhap() => View();
+
+        [HttpPost]
+        public ActionResult DangNhap(IFormCollection fc)
+        {
+            string taikhoan = fc["TenDN"], matkhau = fc["Matkhau"];
+            bool kiemtra = true;
+            if (string.IsNullOrEmpty(taikhoan)) { ViewData["Loi1"] = "Ten dang nhap khong duoc de trong"; kiemtra = false; }
+            if (string.IsNullOrEmpty(matkhau)) { ViewData["Loi2"] = "Mat Khau khong duoc de trong"; kiemtra = false; }
+            if (!kiemtra) return View();
+
+            var us = db.USERs.AsNoTracking().FirstOrDefault(c => c.USERNAME == taikhoan);
+            if (us?.PASSWORD == null || hasher.VerifyHashedPassword(us, us.PASSWORD, matkhau) == PasswordVerificationResult.Failed)
+            {
+                ViewBag.TB = "Đăng Nhập Thất Bại, Sai Tài Khoản Hoặc Mật Khẩu";
+                return View();
+            }
+
+            HttpContext.Session.SetInt32(SessionHelper.UserId, us.ID);
+            HttpContext.Session.SetString(SessionHelper.UserName, us.USERNAME);
+            HttpContext.Session.SetString(SessionHelper.Role, us.ROLE ?? "USER");
+            return us.ROLE == "ADMIN" ? RedirectToAction("Index_Products", "Home") : RedirectToAction("index", "Home");
+        }
+
+        public ActionResult DangXuat()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("index", "Home");
+        }
+
+        // ===== Giỏ hàng =====
+        public ActionResult GioHang()
+        {
+            var gio = HttpContext.Session.LayGioHang();
+            if (gio.Count == 0) return RedirectToAction("GioHangRong", "Home");
+            ViewBag.tongtien = gio.Sum(x => x.Thanhtien);
+            ViewBag.soluong = gio.Sum(x => x.Soluong);
+            return View(gio);
+        }
+
+        public ActionResult GioHangRong() => View();
+
+        public ActionResult ThemGioHang(int id, string strUrl)
+        {
+            var gio = HttpContext.Session.LayGioHang();
+            var dong = gio.Find(sp => sp.Id_san_pham == id);
+            if (dong == null)
+            {
+                var sanpham = db.PRODUCTs.Find(id);
+                if (sanpham == null) return NotFound();
+                gio.Add(new GioHang(sanpham));
+            }
+            else dong.Soluong++;
+            HttpContext.Session.LuuGioHang(gio);
+            // Chỉ quay về trang trong web, không nhận địa chỉ ngoài
+            return Redirect((Url.IsLocalUrl(strUrl) ? strUrl : "/") + "#menu-scroll");
+        }
+
+        public ActionResult XoaGioHang(int id)
+        {
+            var gio = HttpContext.Session.LayGioHang();
+            gio.RemoveAll(sp => sp.Id_san_pham == id);
+            HttpContext.Session.LuuGioHang(gio);
+            return RedirectToAction("GioHang", "Home");
+        }
+
+        public ActionResult DeleteAll()
+        {
+            HttpContext.Session.LuuGioHang(null);
+            return RedirectToAction("GioHangRong", "Home");
+        }
+
+        [HttpPost]
+        public ActionResult UpdateGioHang(int id, int txtsoluong)
+        {
+            var gio = HttpContext.Session.LayGioHang();
+            var sanpham = gio.Find(sp => sp.Id_san_pham == id);
+            if (sanpham == null || txtsoluong < 1 || txtsoluong > 999) return BadRequest();
+            sanpham.Soluong = txtsoluong;
+            HttpContext.Session.LuuGioHang(gio);
+            return Json(new
+            {
+                totalAmount = sanpham.Thanhtien,
+                cartTotal = gio.Sum(x => x.Thanhtien),
+                quantityTotal = gio.Sum(x => x.Soluong)
+            });
+        }
+
+        // ===== Đặt hàng =====
+        [HttpGet]
+        public ActionResult DatHang()
+        {
+            var user = db.USERs.Find(HttpContext.Session.GetInt32(SessionHelper.UserId) ?? 0);
+            if (user == null) return RedirectToAction("DangNhap", "Home");
+            var gio = HttpContext.Session.LayGioHang();
+            if (gio.Count == 0) return RedirectToAction("menu", "Home");
+
+            ViewBag.TongSoLuong = gio.Sum(x => x.Soluong);
+            ViewBag.TongThanhTien = gio.Sum(x => x.Thanhtien);
+            ViewBag.makh = user.ID;
+            ViewBag.hoten = user.HOTEN;
+            ViewBag.dienthoai = user.SODT;
+            ViewBag.email = user.EMAIL;
+            ViewBag.diachi = user.DIACHI;
+            return View(gio);
+        }
+
+        [HttpPost]
+        public ActionResult DatHang(IFormCollection fc)
+        {
+            var user = db.USERs.Find(HttpContext.Session.GetInt32(SessionHelper.UserId) ?? 0);
+            if (user == null) return RedirectToAction("DangNhap", "Home");
+            var gio = HttpContext.Session.LayGioHang();
+            if (gio.Count == 0) return RedirectToAction("menu", "Home");
+
+            using var tran = db.Database.BeginTransaction();
+            var order = new ORDER { MAKH = user.ID, NGAYLAP = DateTime.Now, TONGGIA = 0 };
+            db.ORDERs.Add(order);
+            db.SaveChanges();
+            foreach (var item in gio)
+                db.ORDER_DETAILs.Add(new ORDER_DETAIL
+                {
+                    MAHOADON = order.MAHOADON, MASP = item.Id_san_pham, SOLUONG = item.Soluong, GIA = (decimal)item.Dongia
+                });
+            db.SaveChanges(); // trigger trong database tự tính lại TONGGIA
+            tran.Commit();
+            HttpContext.Session.LuuGioHang(null);
+            return RedirectToAction("XacNhanDonHang", "Home");
+        }
+
+        public ActionResult XacNhanDonHang() => View();
+    }
+}

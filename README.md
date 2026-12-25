@@ -1,13 +1,15 @@
-# CoffeeBasic
+# CoffeeBasic (bản .NET 9)
 
-Website bán cà phê (đồ án nhóm, 11/2024 - 12/2024): ASP.NET MVC 5, LINQ to SQL, SQL Server.
+Website bán cà phê. Nhánh `main` là bản gốc ASP.NET MVC 5, chỉ chạy trên Windows. Nhánh `net9` giữ nguyên giao diện, đường dẫn và chức năng, đổi nền sang ASP.NET Core 9 để chạy trên Ubuntu.
 
 Bản gốc của nhóm: https://github.com/Hoctapjs/LapTrinhWeb
 
-## Chạy trên máy (Windows, Visual Studio 2022, .NET Framework 4.8)
+## Chạy trên máy
 
-1. Mở `CSDL.sql` trong SQL Server Management Studio để tạo database.
-2. Sửa chuỗi kết nối trong `DOAN_CLOUND/Web.config` thành SQL Server của bạn.
-3. Mở `DOAN_CLOUND.sln`, chờ khôi phục gói NuGet rồi nhấn F5.
+1. Tạo database `WEB_CAFE` trên SQL Server rồi chạy file trong thư mục `database`.
+2. Đặt biến môi trường `ConnectionStrings__Default`. Muốn có tài khoản quản lý thì đặt thêm `Admin__Username`, `Admin__Password`.
+3. `dotnet run`
 
-Bản này đã bỏ mật khẩu database và dữ liệu tài khoản cá nhân có trong bản gốc.
+## Đưa lên VPS
+
+Xem phần đầu file `deploy/install.sh`. Mật khẩu được tạo ngẫu nhiên trên VPS, nằm ở `/etc/caphe/caphe.env`.

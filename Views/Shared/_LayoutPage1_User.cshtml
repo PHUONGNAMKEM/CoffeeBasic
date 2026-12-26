@@ -28,6 +28,13 @@
             .ftco-navbar-light .navbar-nav > .nav-item > .nav-link { padding-left: 11px; padding-right: 11px; letter-spacing: 1px; }
         }
 
+        /* Số lượng bám vào góc icon giỏ hàng, không phụ thuộc khoảng cách của menu */
+        .cart-icon { position: relative; display: inline-block; }
+        .ftco-navbar-light .navbar-nav > .nav-item.cart > a .bag {
+            top: -8px; left: 12px; right: auto; width: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+            color: #000; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0;
+        }
+
         /* Tạo bố cục 3 phần tách biệt */
         .section-header, .section-body, .section-footer {
             padding: 10px;
@@ -84,7 +91,7 @@
                         </li>
                         <li class="nav-item"><a href="/Home/contact" class="nav-link">@L["Contact"]</a></li>
                         <li class="nav-item"><a href="/Weather/GetWeather?latitude=10.7769&longitude=106.7009" class="nav-link">@L["Weather"]</a></li>
-                        <li class="nav-item cart"><a href="/Home/GioHang" class="nav-link"><span class="icon icon-shopping_cart"></span><span class="bag d-flex justify-content-center align-items-center"><small><span style="color: black !important;">@Context.Session.LayGioHang().Sum(x => x.Soluong)</span></small></span></a></li>
+                        <li class="nav-item cart"><a href="/Home/GioHang" class="nav-link"><span class="cart-icon"><span class="icon icon-shopping_cart"></span><span class="bag d-flex justify-content-center align-items-center">@Context.Session.LayGioHang().Sum(x => x.Soluong)</span></span></a></li>
                         @if (Context.Session.GetString(SessionHelper.UserName) is string userName)
                         {
                             <li class="nav-item cart"><a href="/Home/DangXuat" class="nav-link" title="@userName"><span class="icon icon-user"></span> <span>@L["Logout"]</span></a></li>

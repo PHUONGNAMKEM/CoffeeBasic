@@ -1,0 +1,64 @@
+@model HistoryPage
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    var now = VnTime.Now;
+    string[] status = { "Chờ xác nhận", "Đã xác nhận", "Đã huỷ" };
+}
+
+@await Html.PartialAsync("_PageBanner", ("Lịch sử đơn hàng", "Lịch sử đơn hàng"))
+
+<section class="ftco-section">
+    <div class="container">
+        @if (Model.Orders.Count == 0)
+        {
+            <p class="text-center">@L["Bạn chưa có đơn hàng nào."]</p>
+            <p class="text-center"><a href="/Home/menu" class="btn btn-primary btn-outline-primary px-4 py-3">@L["Go to Menu"]</a></p>
+        }
+        <div class="row">
+            @foreach (var order in Model.Orders)
+            {
+                <div class="col-md-6 mb-5 pb-3">
+                    <h3 class="heading-pricing">@L["Đơn hàng"] #@order.Id</h3>
+                    <p class="mb-4">@L.DateTime(order.Date)</p>
+                    @await Html.PartialAsync("_OrderLines", order.Lines)
+                    <div class="cart-total">
+                        <p class="d-flex total-price mb-0"><span>@L["Total"]</span> <span class="text-right">@L.Money(order.Total)</span></p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section pt-0" id="dat-ban">
+    <div class="container">
+        <h3 class="mb-5 heading-pricing">@L["Lịch đặt bàn"]</h3>
+        @if (TempData["ThongBao"] != null)
+        {
+            <p class="text-white">@TempData["ThongBao"]</p>
+        }
+        @if (Model.Bookings.Count == 0)
+        {
+            <p>@L["Bạn chưa đặt bàn lần nào."]</p>
+        }
+        @foreach (var b in Model.Bookings)
+        {
+            <div class="pricing-entry">
+                <div class="d-flex text align-items-center">
+                    <h3><span>@L.DateTime(b.THOIGIAN)</span></h3>
+                    <span class="price status">@L[status[b.TRANGTHAI]]</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-start">
+                    <p class="mb-0">@b.SOKHACH @L["khách"]@(b.GHICHU == null ? "" : ". " + b.GHICHU)</p>
+                    @if (b.TRANGTHAI != 2 && b.THOIGIAN > now)
+                    {
+                        <form method="post" action="/Booking/Cancel" onsubmit="return confirm(this.dataset.ask)" data-ask="@L["Huỷ đặt bàn này?"]">
+                            <input type="hidden" name="id" value="@b.ID" />
+                            <input type="submit" value="@L["Huỷ"]" class="btn btn-primary btn-outline-primary ml-3" />
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

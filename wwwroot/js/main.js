@@ -284,12 +284,27 @@
   });
 
 
+  // Đặt bàn: thứ Hai đến thứ Sáu, trong 60 ngày tới, từ 8:00 đến 20:30. Máy chủ kiểm tra lại lần nữa.
+  $.fn.datepicker.dates.vi = {
+	  days: ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'],
+	  daysShort: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+	  daysMin: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+	  months: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+	  monthsShort: ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
+	  today: 'Hôm nay', clear: 'Xoá'
+  };
+  var isVi = document.documentElement.lang === 'vi';
   $('.appointment_date').datepicker({
-	  'format': 'm/d/yyyy',
+	  'format': isVi ? 'dd/mm/yyyy' : 'm/d/yyyy',
+	  'language': isVi ? 'vi' : 'en',
+	  'weekStart': isVi ? 1 : 0,
+	  'startDate': '0d',
+	  'endDate': '+60d',
+	  'daysOfWeekDisabled': [0, 6],
 	  'autoclose': true
 	});
 
-	$('.appointment_time').timepicker();
+	$('.appointment_time').timepicker({ 'timeFormat': isVi ? 'H:i' : 'g:ia', 'minTime': '8:00', 'maxTime': '20:30', 'step': 30 });
 
 
 

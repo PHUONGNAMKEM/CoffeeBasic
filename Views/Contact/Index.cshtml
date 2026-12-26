@@ -1,0 +1,52 @@
+@model List<CONTACT>
+@{
+    ViewBag.Title = "Lời nhắn";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+<style>
+    .link-button { background: none; border: 0; padding: 0; color: #5f76e8; cursor: pointer; }
+    .link-button:hover { color: #2341de; text-decoration: underline; }
+    .message-text { white-space: pre-line; min-width: 200px; }
+</style>
+@if (Model.Count == 0)
+{
+    <p>@L["Chưa có lời nhắn nào."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <tr>
+                <th>@L["Thời gian"]</th>
+                <th>@L["Họ tên"]</th>
+                <th>@L["Subject"]</th>
+                <th>@L["Message"]</th>
+                <th>@L["Trạng thái"]</th>
+                <th>@L["FEATURE"]</th>
+            </tr>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="text-nowrap">@L.DateTime(c.NGAYGUI)</td>
+                    <td>@c.HOTEN<br /><a href="mailto:@Uri.EscapeDataString(c.EMAIL)">@c.EMAIL</a></td>
+                    <td>@c.TIEUDE</td>
+                    <td class="message-text">@c.NOIDUNG</td>
+                    <td class="text-nowrap">@L[c.DAXEM ? "Đã xem" : "Mới"]</td>
+                    <td class="text-nowrap">
+                        @if (!c.DAXEM)
+                        {
+                            <form method="post" action="/Contact/MarkRead" class="d-inline">
+                                <input type="hidden" name="id" value="@c.ID" />
+                                <button class="link-button">@L["Đánh dấu đã xem"]</button> |
+                            </form>
+                        }
+                        <form method="post" action="/Contact/Delete" class="d-inline" onsubmit="return confirm(this.dataset.ask)" data-ask="@L["Are you sure you want to delete this?"]">
+                            <input type="hidden" name="id" value="@c.ID" />
+                            <button class="link-button">@L["Delete"]</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+}

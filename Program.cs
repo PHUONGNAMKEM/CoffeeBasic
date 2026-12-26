@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using System.Threading.RateLimiting;
 using DOAN_CLOUND.Models;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -31,6 +32,14 @@ builder.Services.AddSession(o =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<Lang>();
 builder.Services.AddSingleton<ProductImages>();
+// Form đặt bàn, liên hệ ai cũng gửi được nên giới hạn theo địa chỉ IP
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("form", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 }));
+});
 // Giữ nguyên chữ tiếng Việt trong HTML thay vì đổi thành mã &#x...;
 builder.Services.Configure<WebEncoderOptions>(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 var keys = builder.Configuration["DataProtection:Path"];
@@ -64,6 +73,7 @@ app.UseWhen(c => c.Request.Headers.Accept.ToString().Contains("text/html"),
     branch => branch.UseStatusCodePagesWithReExecute("/Home/Loi"));
 app.UseRouting();
 app.UseSession();
+app.UseRateLimiter();
 
 app.MapGet("/health", async (WebCafeDataContext db) =>
     await db.Database.CanConnectAsync() ? Results.Ok("ok") : Results.StatusCode(503));

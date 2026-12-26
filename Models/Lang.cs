@@ -36,6 +36,9 @@ namespace DOAN_CLOUND.Models
         public string Date(DateTime? value) =>
             value?.ToString(IsVi ? "dd/MM/yyyy" : "MMM d, yyyy", IsVi ? Vi : En);
 
+        public string DateTime(DateTime? value) =>
+            value == null ? "" : value.Value.ToString("HH:mm") + ", " + Date(value);
+
         private static string Detect(HttpRequest request)
         {
             var saved = request?.Cookies[CookieName];

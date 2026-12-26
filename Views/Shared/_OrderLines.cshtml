@@ -1,0 +1,17 @@
+@model IEnumerable<OrderLine>
+@* Cùng kiểu với danh sách món ở trang thực đơn *@
+@foreach (var line in Model)
+{
+    <div class="pricing-entry d-flex">
+        <div class="img" style="background-image: url('@line.Image');"></div>
+        <div class="desc pl-3">
+            <div class="d-flex text align-items-center">
+                <h3><span>@L[line.Name]</span></h3>
+                <span class="price">@L.Money(line.Quantity * line.Price)</span>
+            </div>
+            <div class="d-block">
+                <p>@line.Quantity x @L.Money(line.Price)</p>
+            </div>
+        </div>
+    </div>
+}

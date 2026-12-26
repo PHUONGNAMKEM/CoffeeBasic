@@ -36,6 +36,10 @@
             color: #000; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0;
         }
 
+        /* Số tiền dài hơn 80px của giao diện gốc */
+        .pricing-entry .text h3 { flex: 1; width: auto; min-width: 0; }
+        .pricing-entry .text .price { width: auto; min-width: 80px; padding-left: 10px; white-space: nowrap; }
+
         /* Tạo bố cục 3 phần tách biệt */
         .section-header, .section-body, .section-footer {
             padding: 10px;
@@ -84,9 +88,15 @@
                             <a class="nav-link dropdown-toggle" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">@L["Shop"]</a>
                             <div class="dropdown-menu" aria-labelledby="dropdown04">
                                 <a class="dropdown-item" href="/Home/shop">@L["Shop"]</a>
-                                <a class="dropdown-item" href="/Home/DangKy">@L["Đăng Ký Thành Viên"]</a>
-                                <a class="dropdown-item" href="/Home/DangNhap">@L["Đăng Nhập"]</a>
-
+                                @if (Context.Session.GetString(SessionHelper.UserName) == null)
+                                {
+                                    <a class="dropdown-item" href="/Home/DangKy">@L["Đăng Ký Thành Viên"]</a>
+                                    <a class="dropdown-item" href="/Home/DangNhap">@L["Đăng Nhập"]</a>
+                                }
+                                else
+                                {
+                                    <a class="dropdown-item" href="/Home/LichSu">@L["Lịch sử đơn hàng"]</a>
+                                }
                                 <a class="dropdown-item" href="/Home/GioHang">@L["Cart"]</a>
                                                             </div>
                         </li>
@@ -193,12 +203,31 @@
     <script src="/js/bootstrap-datepicker.js"></script>
     <script src="/js/jquery.timepicker.min.js"></script>
     <script src="/js/scrollax.min.js"></script>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=2"></script>
     <script>
-        // Form đặt bàn, liên hệ của bản demo chưa có nơi nhận
-        $('form[action="#"]').on('submit', function (e) {
+        // Form đặt bàn, liên hệ: gửi không tải lại trang, để khách không mất những gì đã nhập
+        $('.ajax-form').on('submit', function (e) {
             e.preventDefault();
-            alert(@Json.Serialize(L["Đây là web demo nên thông tin chưa được gửi đi."]));
+            var form = this, button = $(form).find('[type=submit]'), result = $(form).find('.form-result');
+            var data = new FormData(form), date = $(form).find('.appointment_date'), time = $(form).find('.appointment_time');
+            if (date.length) {
+                // Máy chủ nhận ngày dạng 2026-12-31, giờ dạng 18:30, dù khách xem bằng ngôn ngữ nào
+                var d = date.datepicker('getDate'), t = time.timepicker('getTime'), two = function (n) { return ('0' + n).slice(-2); };
+                data.set('date', d ? d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) : '');
+                data.set('time', t ? two(t.getHours()) + ':' + two(t.getMinutes()) : '');
+            }
+            button.prop('disabled', true);
+            $.ajax({ url: form.action, type: 'POST', data: data, processData: false, contentType: false })
+                .done(function (r) {
+                    result.text(r.message);
+                    if (r.success) form.reset();
+                })
+                .fail(function (xhr) {
+                    result.text(xhr.status === 429
+                        ? @Json.Serialize(L["Bạn gửi hơi nhiều lần. Vui lòng thử lại sau ít phút."])
+                        : @Json.Serialize(L["Có lỗi xảy ra! Vui lòng thử lại."]));
+                })
+                .always(function () { button.prop('disabled', false); });
         });
     </script>
 

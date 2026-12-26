@@ -30,12 +30,26 @@ namespace DOAN_CLOUND.Controllers
         [AdminOnly] public ActionResult Index_Products() => View(db.PRODUCTs.AsNoTracking().ToList());
         [AdminOnly] public ActionResult Index_Category() => View(db.CATEGORies.AsNoTracking().ToList());
         [AdminOnly] public ActionResult Index_User() => View(db.USERs.AsNoTracking().ToList());
-        [AdminOnly] public ActionResult Index_Order() => View(db.ORDERs.AsNoTracking().ToList());
-        [AdminOnly] public ActionResult Index_Order_Details() => View(db.ORDER_DETAILs.AsNoTracking().ToList());
+        [AdminOnly]
+        public ActionResult Index_Order()
+        {
+            ViewBag.TenKhach = db.USERs.Where(u => db.ORDERs.Any(o => o.MAKH == u.ID)).ToDictionary(u => u.ID, u => u.HOTEN);
+            return View(db.ORDERs.AsNoTracking().ToList());
+        }
 
         [AdminOnly]
-        public ActionResult Index_Order_Details_Id(int mahd) =>
-            View(db.ORDER_DETAILs.AsNoTracking().Where(x => x.MAHOADON == mahd).ToList());
+        public ActionResult Index_Order_Details()
+        {
+            ViewBag.TenMon = db.PRODUCTs.ToDictionary(p => p.ID, p => p.TENHANG);
+            return View(db.ORDER_DETAILs.AsNoTracking().ToList());
+        }
+
+        [AdminOnly]
+        public ActionResult Index_Order_Details_Id(int mahd)
+        {
+            ViewBag.TenMon = db.PRODUCTs.ToDictionary(p => p.ID, p => p.TENHANG);
+            return View(db.ORDER_DETAILs.AsNoTracking().Where(x => x.MAHOADON == mahd).ToList());
+        }
 
         // ===== Đăng ký, đăng nhập =====
         [HttpGet]
@@ -76,7 +90,7 @@ namespace DOAN_CLOUND.Controllers
         public ActionResult DangNhap() => View();
 
         [HttpPost]
-        public ActionResult DangNhap(IFormCollection fc)
+        public ActionResult DangNhap(IFormCollection fc, string returnUrl)
         {
             string taikhoan = fc["TenDN"], matkhau = fc["Matkhau"];
             bool kiemtra = true;
@@ -94,6 +108,8 @@ namespace DOAN_CLOUND.Controllers
             HttpContext.Session.SetInt32(SessionHelper.UserId, us.ID);
             HttpContext.Session.SetString(SessionHelper.UserName, us.USERNAME);
             HttpContext.Session.SetString(SessionHelper.Role, us.ROLE ?? "USER");
+            // Quay lại trang đang mở dở trước khi bị yêu cầu đăng nhập
+            if (Url.IsLocalUrl(returnUrl)) return Redirect(returnUrl);
             if (us.ROLE == "ADMIN") return RedirectToAction("Index_Products", "Home");
             // Đang chọn món dở thì đưa về giỏ hàng để đặt tiếp
             return RedirectToAction(HttpContext.Session.LayGioHang().Count > 0 ? "GioHang" : "index", "Home");
@@ -222,7 +238,7 @@ namespace DOAN_CLOUND.Controllers
             if (gio.Count == 0) return RedirectToAction("menu", "Home");
 
             using var tran = db.Database.BeginTransaction();
-            var order = new ORDER { MAKH = user.ID, NGAYLAP = DateTime.Now, TONGGIA = 0 };
+            var order = new ORDER { MAKH = user.ID, NGAYLAP = VnTime.Now, TONGGIA = 0 };
             db.ORDERs.Add(order);
             db.SaveChanges();
             foreach (var item in gio)
@@ -237,5 +253,22 @@ namespace DOAN_CLOUND.Controllers
         }
 
         public ActionResult XacNhanDonHang() => View();
+
+        /// <summary>Đơn hàng và lịch đặt bàn của khách đang đăng nhập.</summary>
+        public ActionResult LichSu()
+        {
+            var id = HttpContext.Session.GetInt32(SessionHelper.UserId);
+            if (id == null) return RedirectToAction("DangNhap", "Home", new { returnUrl = "/Home/LichSu" });
+            var orders = db.ORDERs.AsNoTracking().Where(o => o.MAKH == id).OrderByDescending(o => o.MAHOADON).ToList();
+            var lines = (from d in db.ORDER_DETAILs
+                         join o in db.ORDERs on d.MAHOADON equals o.MAHOADON
+                         join p in db.PRODUCTs on d.MASP equals p.ID
+                         where o.MAKH == id
+                         select new { d.MAHOADON, Line = new OrderLine(p.TENHANG, p.HINHANH, d.SOLUONG ?? 0, d.GIA ?? 0) })
+                .ToList().ToLookup(x => x.MAHOADON, x => x.Line);
+            return View(new HistoryPage(
+                orders.Select(o => new OrderHistory(o.MAHOADON, o.NGAYLAP, o.TONGGIA ?? 0, lines[o.MAHOADON].ToList())).ToList(),
+                db.BOOKINGs.AsNoTracking().Where(b => b.MAKH == id).OrderByDescending(b => b.THOIGIAN).ToList()));
+        }
     }
 }

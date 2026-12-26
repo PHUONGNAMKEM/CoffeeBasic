@@ -3,58 +3,33 @@
     ViewBag.Title = "Đơn Đặt Hàng";
     Layout = "~/Views/Shared/_LayoutPage1_User.cshtml";
 }
-<style>
-    .order-page { background: #fff; color: #333; border-radius: 6px; padding: 24px; }
-    .order-page h2, .order-page h3 { color: #c49b63; }
-    .order-page p, .order-page td, .order-page th { color: #333; }
-    .order-thumb { width: 120px; height: 90px; background-size: cover; background-position: center; border-radius: 4px; }
-</style>
-<div class="container my-4">
-    <div class="order-page">
-        <h2 class="text-center mb-4">@L["Đơn Đặt Hàng"]</h2>
-        <div class="table-responsive">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>@L["Image"]</th>
-                        <th>@L["Product"]</th>
-                        <th>@L["Price"]</th>
-                        <th>@L["Quantity"]</th>
-                        <th>@L["Total"]</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td><div class="order-thumb" style="background-image:url('@item.Anhbia')"></div></td>
-                            <td>@L[item.Ten_san_pham]</td>
-                            <td>@L.Money(item.Dongia)</td>
-                            <td>@item.Soluong</td>
-                            <td>@L.Money(item.Thanhtien)</td>
-                        </tr>
-                    }
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="3"></th>
-                        <th>@ViewBag.TongSoLuong</th>
-                        <th>@L.Money((double)ViewBag.TongThanhTien)</th>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-        <h3 class="mt-4">@L["Thông Tin Khách Hàng"]</h3>
-        <p><strong>@L["Họ tên:"]</strong> @ViewBag.hoten</p>
-        <p><strong>@L["Điện thoại:"]</strong> @ViewBag.dienthoai</p>
-        <p><strong>Email:</strong> @ViewBag.email</p>
-        <p><strong>@L["Địa Chỉ:"]</strong> @ViewBag.diachi</p>
-        @using (Html.BeginForm("DatHang", "Home"))
-        {
-            <div class="text-right">
-                <a href="/Home/GioHang" class="btn btn-outline-secondary px-4 py-2">@L["Sửa giỏ hàng"]</a>
-                <button type="submit" class="btn btn-primary px-4 py-2">@L["Chốt Đơn"]</button>
+
+@await Html.PartialAsync("_PageBanner", ("Đơn Đặt Hàng", "Đơn Đặt Hàng"))
+
+<section class="ftco-section contact-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 mb-5">
+                <h3 class="mb-5 heading-pricing">@L["Đơn Đặt Hàng"]</h3>
+                @await Html.PartialAsync("_OrderLines", Model.Select(x => new OrderLine(x.Ten_san_pham, x.Anhbia, x.Soluong, (decimal)x.Dongia)))
             </div>
-        }
+            <div class="col-md-5 contact-info">
+                <div class="cart-total mb-3">
+                    <h3>@L["Thông Tin Khách Hàng"]</h3>
+                    <p><span class="d-inline w-auto">@L["Họ tên:"]</span> @ViewBag.hoten</p>
+                    <p><span class="d-inline w-auto">@L["Điện thoại:"]</span> @ViewBag.dienthoai</p>
+                    <p><span class="d-inline w-auto">Email:</span> @ViewBag.email</p>
+                    <p><span class="d-inline w-auto">@L["Địa Chỉ:"]</span> @ViewBag.diachi</p>
+                    <hr>
+                    <p class="d-flex"><span>@L["Quantity"]</span> <span class="text-right">@ViewBag.TongSoLuong</span></p>
+                    <p class="d-flex total-price"><span>@L["Total"]</span> <span class="text-right">@L.Money((double)ViewBag.TongThanhTien)</span></p>
+                </div>
+                @using (Html.BeginForm("DatHang", "Home"))
+                {
+                    <input type="submit" value="@L["Chốt Đơn"]" class="btn btn-primary py-3 px-4" />
+                    <a href="/Home/GioHang" class="btn btn-primary btn-outline-primary py-3 px-4">@L["Sửa giỏ hàng"]</a>
+                }
+            </div>
+        </div>
     </div>
-</div>
+</section>

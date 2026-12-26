@@ -30,28 +30,29 @@
                 </div>
                 <div class="col-md-1"></div>
                 <div class="col-md-6 ftco-animate">
-                    <form action="#" class="contact-form">
+                    <form action="/Contact/Create" method="post" class="contact-form ajax-form">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="@L["Your Name"]">
+                                    <input type="text" name="name" class="form-control" placeholder="@L["Your Name"]" maxlength="100" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="@L["Your Email"]">
+                                    <input type="email" name="email" class="form-control" placeholder="@L["Your Email"]" maxlength="100" required>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <input type="text" class="form-control" placeholder="@L["Subject"]">
+                            <input type="text" name="subject" class="form-control" placeholder="@L["Subject"]" maxlength="200">
                         </div>
                         <div class="form-group">
-                            <textarea name="" id="" cols="30" rows="7" class="form-control" placeholder="@L["Message"]"></textarea>
+                            <textarea name="message" cols="30" rows="7" class="form-control" placeholder="@L["Message"]" maxlength="2000" required></textarea>
                         </div>
                         <div class="form-group">
                             <input type="submit" value="@L["Send Message"]" class="btn btn-primary py-3 px-5">
                         </div>
+                        <p class="form-result text-white" role="status"></p>
                     </form>
                 </div>
             </div>

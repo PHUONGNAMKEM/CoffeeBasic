@@ -33,7 +33,7 @@
             @Html.DisplayFor(modelItem => item.MAHOADON)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.MAKH)
+            @item.MAKH @(item.MAKH != null && ViewBag.TenKhach.ContainsKey(item.MAKH.Value) ? "- " + ViewBag.TenKhach[item.MAKH.Value] : "")
         </td>
         <td>
             @L.Date(item.NGAYLAP)

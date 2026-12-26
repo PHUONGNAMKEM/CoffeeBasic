@@ -1,0 +1,38 @@
+@* Dùng đúng form, bộ chọn ngày và giờ có sẵn của giao diện. Lịch và giờ cài trong js/main.js *@
+<h3>@L["Book a Table"]</h3>
+<form action="/Booking/Create" method="post" class="appointment-form ajax-form">
+    <div class="d-md-flex">
+        <div class="form-group">
+            <input type="text" name="name" class="form-control" placeholder="@L["Họ tên"]" maxlength="100" required>
+        </div>
+        <div class="form-group ml-md-4">
+            <input type="tel" name="phone" class="form-control" placeholder="@L["Phone"]" maxlength="20" required>
+        </div>
+    </div>
+    <div class="d-md-flex">
+        <div class="form-group">
+            <div class="input-wrap">
+                <div class="icon"><span class="ion-md-calendar"></span></div>
+                <input type="text" name="date" class="form-control appointment_date" placeholder="@L["Date"]" inputmode="none" autocomplete="off" required>
+            </div>
+        </div>
+        <div class="form-group ml-md-4">
+            <div class="input-wrap">
+                <div class="icon"><span class="ion-ios-clock"></span></div>
+                <input type="text" name="time" class="form-control appointment_time" placeholder="@L["Time"]" inputmode="none" autocomplete="off" required>
+            </div>
+        </div>
+        <div class="form-group ml-md-4">
+            <input type="text" name="guests" class="form-control" placeholder="@L["Số khách"]" inputmode="numeric" maxlength="2" required>
+        </div>
+    </div>
+    <div class="d-md-flex">
+        <div class="form-group">
+            <textarea name="note" cols="30" rows="2" class="form-control" placeholder="@L["Message"]" maxlength="500"></textarea>
+        </div>
+        <div class="form-group ml-md-4">
+            <input type="submit" value="@L["Appointment"]" class="btn btn-white py-3 px-4">
+        </div>
+    </div>
+    <p class="form-result mb-0 text-white" role="status"></p>
+</form>

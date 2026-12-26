@@ -14,12 +14,12 @@ namespace DOAN_CLOUND.Controllers
         [HttpPost]
         public ActionResult Create_Order_Detail(ORDER_DETAIL detail)
         {
+            KiemTra(detail);
             var product = db.PRODUCTs.Find(detail.MASP);
             if (product == null) ModelState.AddModelError("MASP", lang["Không có món này."]);
             if (!db.ORDERs.Any(o => o.MAHOADON == detail.MAHOADON)) ModelState.AddModelError("MAHOADON", lang["Không có đơn hàng này."]);
             else if (db.ORDER_DETAILs.Any(x => x.MAHOADON == detail.MAHOADON && x.MASP == detail.MASP))
                 ModelState.AddModelError("MASP", lang["Món này đã có trong đơn hàng."]);
-            if (detail.SOLUONG is null or < 1) ModelState.AddModelError("SOLUONG", lang["Số lượng phải từ 1 trở lên."]);
             if (!ModelState.IsValid) return View(detail);
 
             detail.GIA ??= (decimal)(product.GIA ?? 0);
@@ -74,9 +74,22 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            KiemTra(updatedOrder_Details);
+            if (!ModelState.IsValid)
+            {
+                updatedOrder_Details.GIA = order_detail.GIA; // form không gửi giá, chỉ hiện
+                return View(updatedOrder_Details);
+            }
             order_detail.SOLUONG = updatedOrder_Details.SOLUONG;
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_Order_Details", "Home");
+        }
+
+        private void KiemTra(ORDER_DETAIL detail)
+        {
+            ModelState.Translate(lang);
+            if (detail.SOLUONG is null or < 1 or > 100_000) ModelState.AddModelError("SOLUONG", lang["Số lượng phải từ 1 trở lên."]);
+            if (!FormCheck.IsPrice((double?)detail.GIA)) ModelState.AddModelError("GIA", lang["Giá không hợp lệ."]);
         }
     }
 }

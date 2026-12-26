@@ -18,16 +18,11 @@ namespace DOAN_CLOUND.Controllers
         [HttpPost]
         public ActionResult Create_Category(CATEGORy category)
         {
+            KiemTra(category);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var existingCategory = db.CATEGORies.FirstOrDefault(c => c.NAME ==  category.NAME);
-                    if (existingCategory != null)
-                    {
-                        ModelState.AddModelError("", lang["Tên danh mục đã tồn tại. Vui lòng chọn tên khác."]);
-                        return View(category);
-                    }
                     db.CATEGORies.Add(category); // Thêm đối tượng vào bảng CATEGORIES
                     db.SaveChanges(); // Lưu thay đổi vào cơ sở dữ liệu
 
@@ -92,10 +87,19 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            KiemTra(updatedCategory);
+            if (!ModelState.IsValid) return View(updatedCategory);
             category.NAME = updatedCategory.NAME;
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_Category", "Home");
         }
 
+        private void KiemTra(CATEGORy category)
+        {
+            ModelState.Translate(lang);
+            if (string.IsNullOrWhiteSpace(category.NAME)) ModelState.AddModelError("NAME", lang["Vui lòng nhập tên danh mục."]);
+            else if (db.CATEGORies.Any(c => c.NAME == category.NAME && c.ID != category.ID))
+                ModelState.AddModelError("NAME", lang["Tên danh mục đã tồn tại. Vui lòng chọn tên khác."]);
+        }
     }
 }

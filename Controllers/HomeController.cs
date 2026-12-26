@@ -94,7 +94,9 @@ namespace DOAN_CLOUND.Controllers
             HttpContext.Session.SetInt32(SessionHelper.UserId, us.ID);
             HttpContext.Session.SetString(SessionHelper.UserName, us.USERNAME);
             HttpContext.Session.SetString(SessionHelper.Role, us.ROLE ?? "USER");
-            return us.ROLE == "ADMIN" ? RedirectToAction("Index_Products", "Home") : RedirectToAction("index", "Home");
+            if (us.ROLE == "ADMIN") return RedirectToAction("Index_Products", "Home");
+            // Đang chọn món dở thì đưa về giỏ hàng để đặt tiếp
+            return RedirectToAction(HttpContext.Session.LayGioHang().Count > 0 ? "GioHang" : "index", "Home");
         }
 
         public ActionResult DangXuat()
@@ -103,9 +105,38 @@ namespace DOAN_CLOUND.Controllers
             return RedirectToAction("index", "Home");
         }
 
+        /// <summary>Trang báo lỗi 404, 400... (Program.cs chuyển tới đây, giữ nguyên mã lỗi).</summary>
+        public ActionResult Loi()
+        {
+            if (Response.StatusCode == 200) Response.StatusCode = 404;
+            return View(Response.StatusCode);
+        }
+
         // ===== Giỏ hàng =====
+        /// <summary>
+        /// Giỏ hàng lưu tên và giá lúc chọn món. Cập nhật lại theo thực đơn hiện tại, bỏ món đã ngừng bán.
+        /// Trả về true nếu có thay đổi, kèm thông báo cho khách.
+        /// </summary>
+        private bool LamMoiGioHang()
+        {
+            var gio = HttpContext.Session.LayGioHang();
+            var ids = gio.Select(x => x.Id_san_pham).ToList();
+            var mon = db.PRODUCTs.AsNoTracking().Where(p => ids.Contains(p.ID)).ToDictionary(p => p.ID);
+            var doi = gio.RemoveAll(x => !mon.ContainsKey(x.Id_san_pham)) > 0;
+            foreach (var x in gio)
+            {
+                var hienTai = new GioHang(mon[x.Id_san_pham]);
+                if (x.Dongia != hienTai.Dongia) doi = true;
+                (x.Ten_san_pham, x.Anhbia, x.Dongia) = (hienTai.Ten_san_pham, hienTai.Anhbia, hienTai.Dongia);
+            }
+            HttpContext.Session.LuuGioHang(gio);
+            if (doi) TempData["ThongBao"] = lang["Thực đơn vừa thay đổi nên giỏ hàng đã được cập nhật. Bạn kiểm tra lại nhé."];
+            return doi;
+        }
+
         public ActionResult GioHang()
         {
+            LamMoiGioHang();
             var gio = HttpContext.Session.LayGioHang();
             if (gio.Count == 0) return RedirectToAction("GioHangRong", "Home");
             ViewBag.tongtien = gio.Sum(x => x.Thanhtien);
@@ -125,7 +156,7 @@ namespace DOAN_CLOUND.Controllers
                 if (sanpham == null) return NotFound();
                 gio.Add(new GioHang(sanpham));
             }
-            else dong.Soluong++;
+            else dong.Soluong = Math.Min(dong.Soluong + 1, 999);
             HttpContext.Session.LuuGioHang(gio);
             // Chỉ quay về trang trong web, không nhận địa chỉ ngoài
             return Redirect((Url.IsLocalUrl(strUrl) ? strUrl : "/") + "#menu-scroll");
@@ -167,6 +198,7 @@ namespace DOAN_CLOUND.Controllers
         {
             var user = db.USERs.Find(HttpContext.Session.GetInt32(SessionHelper.UserId) ?? 0);
             if (user == null) return RedirectToAction("DangNhap", "Home");
+            if (LamMoiGioHang()) return RedirectToAction("GioHang", "Home");
             var gio = HttpContext.Session.LayGioHang();
             if (gio.Count == 0) return RedirectToAction("menu", "Home");
 
@@ -185,6 +217,7 @@ namespace DOAN_CLOUND.Controllers
         {
             var user = db.USERs.Find(HttpContext.Session.GetInt32(SessionHelper.UserId) ?? 0);
             if (user == null) return RedirectToAction("DangNhap", "Home");
+            if (LamMoiGioHang()) return RedirectToAction("GioHang", "Home");
             var gio = HttpContext.Session.LayGioHang();
             if (gio.Count == 0) return RedirectToAction("menu", "Home");
 

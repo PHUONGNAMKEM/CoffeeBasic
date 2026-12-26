@@ -172,5 +172,20 @@
   "Sinh tố": "Smoothies",
   "Nước ép": "Juice",
   "Trà Trái Cây": "Fruit tea",
-  "Đá Xay": "Ice blended"
+  "Đá Xay": "Ice blended",
+  "Khác": "Other",
+  "Giá trị không hợp lệ hoặc quá dài.": "Invalid or too long value.",
+  "Vui lòng nhập tên danh mục.": "Please enter the category name.",
+  "Không có khách hàng này.": "No such customer.",
+  "Ngày không hợp lệ.": "Invalid date.",
+  "Giá không hợp lệ.": "Invalid price.",
+  "Vui lòng nhập tên món.": "Please enter the product name.",
+  "Không có danh mục này.": "No such category.",
+  "Không thể xoá tài khoản đang đăng nhập.": "You cannot delete the account you are signed in with.",
+  "Không thể tự bỏ quyền quản lý của chính mình.": "You cannot remove your own admin role.",
+  "Vai trò phải là ADMIN hoặc USER.": "The role must be ADMIN or USER.",
+  "Không có người quản lý này.": "No such manager.",
+  "Thực đơn vừa thay đổi nên giỏ hàng đã được cập nhật. Bạn kiểm tra lại nhé.": "The menu has changed, so your cart was updated. Please check it again.",
+  "Không tìm thấy trang này.": "Page not found.",
+  "Yêu cầu không hợp lệ. Vui lòng thử lại.": "Invalid request. Please try again."
 }

@@ -5,15 +5,19 @@
 }
 
     <style>
-        h1 {
+        .gio-rong h1 {
             font-size: 70px;
         }
 
-        a{
+        .gio-rong a {
             font-size: 30px;
         }
     </style>
-    <div class="">
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="container mt-4"><div class="alert alert-warning text-center">@TempData["ThongBao"]</div></div>
+    }
+    <div class="gio-rong container py-5">
         <h1 class="text-danger text-center mt-3">@L["Giỏ Hàng Rỗng"]</h1>
         <h2 class="text-white text-center">@L["Bạn chọn món rồi quay lại đây nhé!"]</h2>
         <p class="text-center"><a class="text-center text-warning" href="@Url.Action("menu", "Home")">@L["Go to Menu"]</a></p>

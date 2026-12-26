@@ -18,6 +18,7 @@ namespace DOAN_CLOUND.Controllers
         [HttpPost]
         public ActionResult Create_Order(ORDER order)
         {
+            KiemTra(order);
             if (ModelState.IsValid)
             {
                 try
@@ -93,11 +94,22 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            KiemTra(updatedOrder);
+            if (!ModelState.IsValid) return View(updatedOrder);
             order.MAKH = updatedOrder.MAKH;
-            order.NGAYLAP = updatedOrder.NGAYLAP;
+            // Ô nhập chỉ có ngày, không đổi ngày thì giữ nguyên giờ đặt
+            if (order.NGAYLAP?.Date != updatedOrder.NGAYLAP?.Date) order.NGAYLAP = updatedOrder.NGAYLAP;
             order.TONGGIA = updatedOrder.TONGGIA;
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_Order", "Home");
+        }
+
+        private void KiemTra(ORDER order)
+        {
+            ModelState.Translate(lang);
+            if (order.MAKH != null && !db.USERs.Any(u => u.ID == order.MAKH)) ModelState.AddModelError("MAKH", lang["Không có khách hàng này."]);
+            if (order.NGAYLAP?.Year < 1900) ModelState.AddModelError("NGAYLAP", lang["Ngày không hợp lệ."]);
+            if (order.TONGGIA is < 0 or > 1_000_000_000_000) ModelState.AddModelError("TONGGIA", lang["Giá không hợp lệ."]);
         }
     }
 }

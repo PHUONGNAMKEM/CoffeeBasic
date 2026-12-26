@@ -18,21 +18,13 @@ namespace DOAN_CLOUND.Controllers
         [HttpPost]
         public ActionResult Create_User(USER user)
         {
+            KiemTra(user);
+            if (string.IsNullOrWhiteSpace(user.USERNAME)) ModelState.AddModelError("USERNAME", lang["Vui lòng nhập tên đăng nhập."]);
+            if (string.IsNullOrEmpty(user.PASSWORD)) ModelState.AddModelError("PASSWORD", lang["Vui lòng nhập mật khẩu."]);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var existingUser = db.USERs.FirstOrDefault(c => c.USERNAME == user.USERNAME);
-                    if (existingUser != null)
-                    {
-                        ModelState.AddModelError("", lang["Username đã tồn tại. Vui lòng chọn tên khác."]);
-                        return View(user);
-                    }
-                    if (string.IsNullOrEmpty(user.PASSWORD))
-                    {
-                        ModelState.AddModelError("PASSWORD", lang["Vui lòng nhập mật khẩu."]);
-                        return View(user);
-                    }
                     user.PASSWORD = hasher.HashPassword(user, user.PASSWORD);
                     db.USERs.Add(user);
                     db.SaveChanges(); // Lưu thay đổi vào cơ sở dữ liệu
@@ -67,6 +59,11 @@ namespace DOAN_CLOUND.Controllers
             {
                 return NotFound();
             }
+            if (id == HttpContext.Session.GetInt32(SessionHelper.UserId))
+            {
+                ModelState.AddModelError("", lang["Không thể xoá tài khoản đang đăng nhập."]);
+                return View(user);
+            }
             db.USERs.Remove(user);
             try { db.SaveChanges(); }
             catch (DbUpdateException)
@@ -98,6 +95,13 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            KiemTra(updatedUser);
+            if (user.ID == HttpContext.Session.GetInt32(SessionHelper.UserId) && updatedUser.ROLE != "ADMIN")
+                ModelState.AddModelError("ROLE", lang["Không thể tự bỏ quyền quản lý của chính mình."]);
+            // Khách mẫu không có tên đăng nhập thì được để trống, tài khoản đang dùng thì không
+            if (user.USERNAME != null && string.IsNullOrWhiteSpace(updatedUser.USERNAME))
+                ModelState.AddModelError("USERNAME", lang["Vui lòng nhập tên đăng nhập."]);
+            if (!ModelState.IsValid) return View(updatedUser);
             user.HOTEN = updatedUser.HOTEN;
             user.CHUCVU = updatedUser.CHUCVU;
             user.MANV_QUANLY = updatedUser.MANV_QUANLY;
@@ -113,6 +117,17 @@ namespace DOAN_CLOUND.Controllers
                 user.PASSWORD = hasher.HashPassword(user, updatedUser.PASSWORD);   
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_User", "Home");
+        }
+
+        private void KiemTra(USER user)
+        {
+            ModelState.Translate(lang);
+            user.ROLE = string.IsNullOrWhiteSpace(user.ROLE) ? "USER" : user.ROLE.Trim().ToUpperInvariant();
+            if (user.ROLE is not ("ADMIN" or "USER")) ModelState.AddModelError("ROLE", lang["Vai trò phải là ADMIN hoặc USER."]);
+            if (!string.IsNullOrEmpty(user.USERNAME) && db.USERs.Any(u => u.USERNAME == user.USERNAME && u.ID != user.ID))
+                ModelState.AddModelError("USERNAME", lang["Username đã tồn tại. Vui lòng chọn tên khác."]);
+            if (user.MANV_QUANLY != null && (user.MANV_QUANLY == user.ID || !db.USERs.Any(u => u.ID == user.MANV_QUANLY)))
+                ModelState.AddModelError("MANV_QUANLY", lang["Không có người quản lý này."]);
         }
     }
 }

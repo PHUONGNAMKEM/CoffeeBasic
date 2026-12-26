@@ -59,6 +59,9 @@ app.Use((context, next) =>
         context.Request.Path = path[..^7];
     return next();
 });
+// Trang không có, yêu cầu sai: hiện trang báo lỗi có menu thay vì trang trắng. Không áp dụng cho ảnh, AJAX.
+app.UseWhen(c => c.Request.Headers.Accept.ToString().Contains("text/html"),
+    branch => branch.UseStatusCodePagesWithReExecute("/Home/Loi"));
 app.UseRouting();
 app.UseSession();
 

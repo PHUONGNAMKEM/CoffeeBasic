@@ -27,6 +27,11 @@
 
 @await Html.PartialAsync("_PageBanner", ("Cart", "Cart"))
 
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="container mt-4"><div class="alert alert-warning text-center">@TempData["ThongBao"]</div></div>
+    }
+
     <section class="ftco-section ftco-cart">
         <div class="container">
             <div class="row">
@@ -60,7 +65,7 @@
                                         <td class="price">@L.Money(item.Dongia)</td>
                                         <td class="quantity">
                                             <div class="input-group mb-3">
-                                                                                                <input type="number" id="quantity-@item.Id_san_pham" class="quantity form-control input-number" value="@item.Soluong" min="1" max="100" onchange="updateTotal(this)" style="width: 100px !important; max-width: 80px; left: 50px; text-align: center;">
+                                                                                                <input type="number" id="quantity-@item.Id_san_pham" class="quantity form-control input-number" value="@item.Soluong" min="1" max="999" onchange="updateCart(@item.Id_san_pham)" style="width: 100px !important; max-width: 80px; left: 50px; text-align: center;">
                                             </div>
                                         </td>
 
@@ -133,8 +138,7 @@
             var cartTotalElement = document.getElementById('cart-total');
             cartTotalElement.innerHTML = response.cartTotal; // Cập nhật tổng giỏ hàng;
 
-            $('.bag small').html(response.quantityTotal); // ở đây là do bên layout dùng chung mình có cái giỏ hàng nằm trong class tên là bag (.bag) và small là icon hiển thị số lượng nằm trong nó
-            // .html(response.quantityTotal) thay đổi nội dung của thẻ small mới lấy ra ở trên
+            $('.bag').text(response.quantityTotal); // số trên biểu tượng giỏ hàng ở thanh menu
         },
         error: function (xhr, status, error) {
             alert(@Json.Serialize(L["Có lỗi xảy ra! Vui lòng thử lại."]));

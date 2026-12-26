@@ -18,17 +18,12 @@ namespace DOAN_CLOUND.Controllers
         [HttpPost]
         public ActionResult Create_Product(PRODUCT product, IFormFile imageFile)
         {
+            KiemTra(product);
             CheckImage(imageFile);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var existingProduct = db.PRODUCTs.FirstOrDefault(c => c.TENHANG == product.TENHANG);
-                    if (existingProduct != null)
-                    {
-                        ModelState.AddModelError("", lang["Tên món đã tồn tại. Vui lòng chọn tên khác."]);
-                        return View(product);
-                    }
                     if (imageFile != null) product.HINHANH = images.Save(imageFile);
                     db.PRODUCTs.Add(product); // Thêm đối tượng vào bảng PRODUCTs
                     db.SaveChanges(); // Lưu thay đổi vào cơ sở dữ liệu
@@ -95,6 +90,7 @@ namespace DOAN_CLOUND.Controllers
                 return NotFound();
             }
 
+            KiemTra(updatedProduct);
             CheckImage(imageFile);
             if (!ModelState.IsValid)
             {
@@ -113,6 +109,17 @@ namespace DOAN_CLOUND.Controllers
             product.GIA = updatedProduct.GIA;
             db.SaveChanges(); // Lưu lại thay đổi (này là với linQ nha)
             return RedirectToAction("Index_Products", "Home");
+        }
+
+        private void KiemTra(PRODUCT product)
+        {
+            ModelState.Translate(lang);
+            if (string.IsNullOrWhiteSpace(product.TENHANG)) ModelState.AddModelError("TENHANG", lang["Vui lòng nhập tên món."]);
+            else if (db.PRODUCTs.Any(c => c.TENHANG == product.TENHANG && c.ID != product.ID))
+                ModelState.AddModelError("TENHANG", lang["Tên món đã tồn tại. Vui lòng chọn tên khác."]);
+            if (product.CATE_ID != null && !db.CATEGORies.Any(c => c.ID == product.CATE_ID))
+                ModelState.AddModelError("CATE_ID", lang["Không có danh mục này."]);
+            if (product.GIA == null || !FormCheck.IsPrice(product.GIA)) ModelState.AddModelError("GIA", lang["Giá không hợp lệ."]);
         }
 
         private void CheckImage(IFormFile file)

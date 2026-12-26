@@ -1,11 +1,7 @@
 @model IEnumerable<PRODUCT>
 @{
     var here = (Context.Request.Path + Context.Request.QueryString).ToString();
-    // Mỗi tab gồm một hoặc nhiều danh mục trong bảng CATEGORIES
-    var tabs = new (string Name, int[] Categories)[]
-    {
-        ("Main Dish", new[] { 7, 8 }), ("Drinks", new[] { 10 }), ("Desserts", new[] { 9 }), ("Coffee", new[] { 11 })
-    };
+    var tabs = Menu.Group(Model, Menu.Tabs);
 }
 <section class="ftco-menu mb-5 pb-5">
     <div class="container" id="menu-scroll">
@@ -21,7 +17,7 @@
                 <div class="row">
                     <div class="col-md-12 nav-link-wrap mb-5">
                         <div class="nav ftco-animate nav-pills justify-content-center" id="v-pills-tab" role="tablist">
-                            @for (int i = 0; i < tabs.Length; i++)
+                            @for (int i = 0; i < tabs.Count; i++)
                             {
                                 <a class="nav-link @(i == 0 ? "active" : "")" id="v-pills-@(i + 1)-tab" data-toggle="pill" href="#v-pills-@(i + 1)" role="tab" aria-controls="v-pills-@(i + 1)" aria-selected="@(i == 0 ? "true" : "false")">@L[tabs[i].Name]</a>
                             }
@@ -29,11 +25,11 @@
                     </div>
                     <div class="col-md-12 d-flex align-items-center">
                         <div class="tab-content ftco-animate col-md-12" id="v-pills-tabContent">
-                            @for (int i = 0; i < tabs.Length; i++)
+                            @for (int i = 0; i < tabs.Count; i++)
                             {
                                 <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="v-pills-@(i + 1)" role="tabpanel" aria-labelledby="v-pills-@(i + 1)-tab">
                                     <div class="row">
-                                        @foreach (var item in Model.Where(m => tabs[i].Categories.Contains(m.CATE_ID ?? 0)).OrderBy(m => m.CATE_ID))
+                                        @foreach (var item in tabs[i].Items)
                                         {
                                             <div class="col-md-4 text-center">
                                                 <div class="menu-wrap">
